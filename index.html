@@ -47,6 +47,10 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-i
 h1,.names button{flex:none;margin:0;font-size:36px;line-height:48px;font-weight:700;letter-spacing:-.035em;white-space:nowrap}
 .names button{color:var(--soft);font-weight:500}.names button[aria-pressed=true]{color:var(--ink);font-weight:700}
 @media (max-width:360px){nav button{font-size:11.5px}h1,.names button{font-size:30px}.row .nm{font-size:20px}}
+header{flex-wrap:wrap}.lb{display:flex;align-items:center;gap:8px;max-width:100%}.lb span{overflow:hidden;text-overflow:ellipsis}.lb svg{flex:none;color:var(--muted)}.names button.lb{color:var(--ink);font-weight:700}
+.find{flex:0 0 calc(100% - 8px);display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;margin:4px 0 2px;border-radius:13px;background:var(--tint);color:var(--muted)}.find:focus-within{box-shadow:0 0 0 2px var(--accent)}.find input{flex:1;min-width:0;height:44px;border:0;background:none;padding:0;outline:0;color:var(--ink);appearance:none;-webkit-appearance:none}.find ::placeholder{color:var(--muted);opacity:1}
+.stock .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ml{display:flex;border-bottom:1px solid var(--line)}.mlb{flex:1;min-width:0;min-height:60px;display:flex;align-items:baseline;gap:12px;padding:17px 0;text-align:left;font-size:19px;font-weight:500}.mlb span{overflow-wrap:anywhere}.mlb small{font-size:15px;font-weight:400;color:var(--muted);white-space:nowrap}.mlb[aria-current]{color:var(--accent);font-weight:700}
 .rb{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
 .state{color:var(--warn);font-size:15px;margin:0 0 6px}
 .row{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -72,7 +76,7 @@ h1,.names button{flex:none;margin:0;font-size:36px;line-height:48px;font-weight:
 .m{font-size:15px;color:var(--muted);overflow-wrap:anywhere;margin-top:-3px}
 </style>
 <main>
-<header><div class="names" id="names"></div><button class="rb" id="scan" type="button" aria-label="Barcode scannen"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 8v8M12 8v8M16 8v8"/></svg></button><button class="rb" id="gear" type="button" aria-label="Einstellungen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></header>
+<header><div class="names" id="names"></div><button class="rb" id="scan" type="button" aria-label="Barcode scannen"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 8v8M12 8v8M16 8v8"/></svg></button><button class="rb" id="gear" type="button" aria-label="Einstellungen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button><label class="find" id="find" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg><input id="fi" type="search" placeholder="Suchen" aria-label="In Kühlschrank, TK und Vorrat suchen" autocomplete="off" enterkeyhint="search" maxlength="40"></label></header>
 <p class="state" id="state" role="status" hidden></p>
 <div id="view"><p class="hint">Lädt …</p></div>
 </main>
@@ -138,6 +142,7 @@ body:has(#cb:not([hidden])) #toast{bottom:calc(186px + env(safe-area-inset-botto
 .gate>div{width:100%;max-width:400px;padding:32px 28px;display:flex;flex-direction:column;gap:14px;text-align:center}
 .gate .pics{display:flex;justify-content:center;gap:8px;margin-bottom:4px}.gate .pic{width:74px;height:74px}.gate p{margin:0 0 8px;color:var(--muted)}
 .gate input:not([hidden]){height:54px;border:0;border-radius:14px;background:var(--field);padding:0 16px;text-align:center}.gate .gm{min-height:24px;margin:0;color:var(--warn)}.gl{min-height:46px;color:var(--accent);font-weight:600}
+.mb,.ak{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 0;border-bottom:1px solid var(--line)}.mb>div,.ak>div{flex:1;min-width:0}.mb b,.ak b{display:block;font-weight:600;overflow-wrap:anywhere}.mb small,.ak small{display:block;font-size:15px;color:var(--muted)}.mb button{min-height:44px;padding:0 4px;color:var(--warn);font-weight:600}.ak{align-items:flex-start}.ak time{font-size:15px;color:var(--muted);line-height:1.6}
 .foot2{font-size:14px;color:var(--soft)!important;margin:16px 0 0!important}.foot2 a{color:inherit}
 </style>
 <div class="gate" id="gate" hidden></div>
@@ -258,11 +263,11 @@ beutel:()=>_l('M11.500 13V9a4.500 4.500 0 0 1 9 0v4','#8f6a3e',2)+_f('M6.500 11h
 function pic(spec){const p=spec.split(' '),s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 32 32');s.setAttribute('aria-hidden','true');s.setAttribute('class','pic');s.innerHTML=(ART[p[0]]||ART.beutel)(...p.slice(1));return s;}
 
 /* ---------- Warenkunde: Zeichnung|Gruppe|Ort (f Kühlschrank, p Vorrat, n nirgends)|Tage|Name, weitere Stichwörter ---------- */
-const CATDEF={veg:['salat','fridge',7],milch:['karton #4f9bc4 #dfeef5 #2f7ba6','fridge',10],fleisch:['steak','fridge',3],brot:['brot','pantry',4],tk:['stern','freezer',180],vorrat:['dose #5a8a7a #e3efe9','pantry',365],suess:['schoko','pantry',180],getraenke:['flasche #8fc7e6 #3b82b5 #e6f4fb','pantry',180],drogerie:['tube #5fb0a8 #2f7a74 #e3f3f1','none',0],sonst:['beutel','none',0]};
-const CATN={veg:'Obst & Gemüse',milch:'Milch & Eier',fleisch:'Fleisch & Fisch',brot:'Brot & Gebäck',tk:'Tiefgekühltes',vorrat:'Trockenes & Konserven',suess:'Süßes & Snacks',getraenke:'Getränke',drogerie:'Drogerie & Haushalt',sonst:'Sonstiges'};
+const CATDEF={veg:['salat','fridge',7],milch:['karton #4f9bc4 #dfeef5 #2f7ba6','fridge',10],kaese:['kaese','fridge',14],wurst:['wurst','fridge',4],fleisch:['steak','fridge',4],brot:['brot','pantry',4],fertig:['teigtasche','fridge',5],eis:['eis','freezer',180],aufstrich:['glas #a5642a #eda52e #fbe3ae','pantry',180],sosse:['flasche #cf3b2f #f3ede4 #f6d9cc','pantry',180],vorrat:['dose #5a8a7a #e3efe9','pantry',365],gewuerz:['streuer #c0522f','pantry',365],back:['tuete #d9c7a6 #a98a5a #f6eedc','pantry',240],suess:['schoko','pantry',180],getraenke:['flasche #8fc7e6 #3b82b5 #e6f4fb','pantry',180],drogerie:['tube #5fb0a8 #2f7a74 #e3f3f1','none',0],sonst:['beutel','none',0]};
+const CATN={veg:'Obst & Gemüse',milch:'Milch, Butter & Eier',kaese:'Käse',wurst:'Wurst & Aufschnitt',fleisch:'Fleisch & Fisch',brot:'Brot & Gebäck',fertig:'Fertiggerichte',eis:'Eis',aufstrich:'Aufstriche',sosse:'Soßen & Dips',vorrat:'Trockenes & Konserven',gewuerz:'Öl & Gewürze',back:'Backen',suess:'Süßes & Snacks',getraenke:'Getränke',drogerie:'Drogerie & Haushalt',sonst:'Sonstiges'};
 const CATS=CATDEF,CAT=Object.keys(CATDEF),PLACE={fridge:'Kühlschrank',freezer:'TK',pantry:'Vorrat',none:'Nur abhaken'},STORE=['fridge','freezer','pantry'],TABS=['list',...STORE];
 /* Eingefroren hält anders: Tage je Gruppe, Hack und Fisch kürzer */
-const ICE={fleisch:180,brot:90,veg:300,milch:90,tk:180,suess:180};
+const ICE={fleisch:180,wurst:90,kaese:90,brot:90,veg:300,milch:90,suess:180};
 const RULES=`karton #4f9bc4 #dfeef5 #2f7ba6|milch|f|7|Milch,vollmilch,frischmilch
 karton #2f6fa8 #dfeef5 #2f6fa8|milch|p|90|H-Milch,haltbare milch,haltbar-milch
 karton #b98a4a #f3e7d0 #b98a4a|milch|p|180|Hafermilch,haferdrink,sojamilch,sojadrink,mandelmilch,mandeldrink,oatly,alpro,reismilch,kokosdrink
@@ -271,8 +276,8 @@ eier|milch|f|28|Eier,ei,eiweiß,wachteleier
 becher #c9487a #f8dfe8 #c9487a|milch|f|14|Joghurt,jogurt,skyr,pudding,griechischer joghurt,fruchtzwerge,landliebe,danone
 becher #4f86a8 #e3edf1 #4f86a8|milch|f|10|Quark,magerquark,kräuterquark,exquisa
 butter|milch|f|30|Butter,margarine,kerrygold,rama,ghee,lätta,butterschmalz
-kaese|milch|f|21|Käse,gouda,emmentaler,camembert,parmesan,cheddar,brie,grana padano,pecorino,mozzarellastreifen,raclette,maasdamer,edamer,leerdammer,appenzeller,gruyère,gorgonzola,babybel,scheibenkäse,reibekäse,streukäse,ziegenkäse,tilsiter,limburger
-mozzarella|milch|f|10|Mozzarella,feta,hirtenkäse,frischkäse,ricotta,halloumi,hüttenkäse,burrata,philadelphia,mascarpone,schmelzkäse
+kaese|kaese|f|21|Käse,gouda,emmentaler,camembert,parmesan,cheddar,brie,grana padano,pecorino,mozzarellastreifen,raclette,maasdamer,edamer,leerdammer,appenzeller,gruyère,gorgonzola,babybel,scheibenkäse,reibekäse,streukäse,ziegenkäse,tilsiter,limburger,edelcreme,sahnekäse,frischkäsescheiben
+mozzarella|kaese|f|10|Mozzarella,feta,hirtenkäse,frischkäse,ricotta,halloumi,hüttenkäse,burrata,philadelphia,mascarpone,schmelzkäse
 becher #d9a441 #f8eed8 #d9a441|milch|f|10|Sahne,schmand,saure sahne,crème fraîche,creme fraiche,cremefine,schlagsahne,kochsahne,sauerrahm
 tomate|veg|f|7|Tomaten,tomate
 gurke|veg|f|7|Gurke,zucchini
@@ -310,8 +315,8 @@ melone|veg|p|7|Melone
 keule|fleisch|f|2|Hähnchen,hänchen,hähnchenbrust,huhn,hühner,pute,geflügel,chicken,ente,gans,hähnchenschenkel,nuggets,wings,puten,truthahn
 steak|fleisch|f|1|Hackfleisch,hack,mett
 steak|fleisch|f|3|Fleisch,steak,rind,schwein,schnitzel,gulasch,lamm,kalb,braten,kotelett,kassler,entrecote,roulade,geschnetzeltes,rippchen,wild,bolognese,ragout,rinderfilet,schweinefilet
-wurst|fleisch|f|6|Aufschnitt,schinken,salami,wurst,speck,bacon,mortadella,leberkäse,leberwurst,mortadella,chorizo,prosciutto,cervelat,pastrami,lyoner,sülze,teewurst,mettwurst,blutwurst
-wuerstchen|fleisch|f|7|Würstchen,bratwurst,wiener,bockwurst,knacker,cabanossi,currywurst,weißwurst,krakauer,frankfurter,hotdog,minisalami,bratwürste,würste
+wurst|wurst|f|6|Aufschnitt,schinken,salami,wurst,speck,bacon,mortadella,leberkäse,leberwurst,mortadella,chorizo,prosciutto,cervelat,pastrami,lyoner,sülze,teewurst,mettwurst,blutwurst,schinkenwürfel,edelsalami,katenschinken,serrano
+wuerstchen|wurst|f|7|Würstchen,bratwurst,wiener,bockwurst,knacker,cabanossi,currywurst,weißwurst,krakauer,frankfurter,hotdog,minisalami,bratwürste,würste,pfefferbeißer,beißer,landjäger,rindswurst
 fisch #ee8a6a #fbc9b5|fleisch|f|2|Lachs,fisch,forelle,kabeljau,hering,makrele,matjes,scholle,pangasius,zander,dorade,seelachs,surimi,rollmops
 garnele|fleisch|f|2|Garnelen,garnele,shrimps,scampi,meeresfrüchte,muschel,krabben,tintenfisch,calamari
 box #7fa86a #e9f0dc #5f8a4a|fleisch|f|10|Tofu,seitan,tempeh,falafel,räuchertofu,sojaschnetzel,sojageschnetzeltes
@@ -320,23 +325,23 @@ broetchen|brot|p|2|Brötchen,baguette,ciabatta,semmel,aufbackbrötchen,brioche,b
 croissant|brot|p|3|Croissants,croissant,franzbrötchen,zimtschnecke,plunder,hörnchen,schokobrötchen
 fladen|brot|p|14|Wraps,wrap,tortilla,fladenbrot,pita,naan,taco,piadina,pfannkuchen,crêpe,crepes
 kuchen|brot|p|4|Kuchen,torte,käsekuchen,strudel,stollen,biskuit,tiramisu,gebäck
-pizza|tk|g|120|Pizza,flammkuchen,pizzaburger
-pommes|tk|g|180|Pommes,kroketten,rösti,wedges,kartoffelpuffer,röstis,country potatoes
-eis|tk|g|180|Eis,eiscreme,magnum,cornetto,eiswürfel,sorbet,eisbecher
-stern|tk|g|180|Fischstäbchen,tiefkühl,tk,rahmspinat,gemüsepfanne,iglo,frosta,suppengrün tk,buttergemüse
-tuete #f0c25a #2f6fa8 #fbe9b8|vorrat|p|365|Nudeln,nudel,spaghetti,penne,pasta,fusilli,tagliatelle,lasagneplatten,makkaroni,spätzle,lasagne,rigatoni,farfalle,linguine,barilla,ramen,glasnudeln,mie,udon,vollkornnudeln
+pizza|fertig|g|120|Pizza,flammkuchen,pizzaburger
+pommes|fertig|g|180|Pommes,kroketten,rösti,wedges,kartoffelpuffer,röstis,country potatoes
+eis|eis|g|180|Eis,eiscreme,magnum,cornetto,eiswürfel,sorbet,eisbecher,stieleis,eis am stiel
+stern|fertig|g|180|Fischstäbchen,tiefkühlgericht,schlemmerfilet
+tuete #f0c25a #2f6fa8 #fbe9b8|vorrat|p|365|Nudeln,kartoffelpüree,croutons,nudel,spaghetti,penne,pasta,fusilli,tagliatelle,lasagneplatten,makkaroni,spätzle,lasagne,rigatoni,farfalle,linguine,barilla,ramen,glasnudeln,mie,udon,vollkornnudeln
 schale #e9e4d6 #4f86a8|vorrat|p|365|Reis,couscous,bulgur,quinoa,risotto,hirse,buchweizen,polenta,milchreis,basmati
 schale #d9ab6a #c9693f|vorrat|p|180|Haferflocken,müsli,cornflakes,cerealien,granola,porridge,overnight oats,kleie,leinsamen,chiasamen,flohsamen
-tuete #d9c7a6 #a98a5a #f6eedc|vorrat|p|240|Mehl,grieß,stärke,paniermehl,dinkelmehl,semmelbrösel,speisestärke,panko,backmischung,maismehl,oblaten,croutons,kartoffelpüree,kloßteig
-tuete #a9c9dc #4f86a8 #eef5f8|vorrat|p|365|Zucker,backpulver,vanillezucker,natron,puderzucker,süßstoff,erythrit,stevia,sahnesteif,gelatine,puddingpulver,gelierzucker
-tuete #a9603f #7a3f28 #e0a070|vorrat|p|365|Linsen,linse,bohnen,bohne,kichererbsen,erbsen,bohnenkerne
-dose #d8452f #fbd0c0|vorrat|p|365|Dosentomaten,passierte tomaten,gehackte tomaten,tomatenmark,konserve,mais,thunfisch,kokosmilch,ravioli dose,sauerkraut,baked beans,dose,ananas dose,pfirsiche dose,kondensmilch
-glas #4f7a3c #8fb35a #e6efd0|vorrat|p|365|Gewürzgurken,essiggurken,oliven,olive,kapern,cornichons,antipasti,silberzwiebeln,getrocknete tomaten,peperoni glas,meerrettich,senfgurken
-flasche #d9bd3c #5a7a2e #f6efc8|vorrat|p|365|Öl,olivenöl,rapsöl,essig,balsamico,sonnenblumenöl,kokosöl,sesamöl,rapsöl,bratöl
-glas #94a3a8 #dfe6e8 #4f86a8|vorrat|p|365|Salz
-flasche #cf3b2f #f3ede4 #f6d9cc|vorrat|p|180|Ketchup,senf,mayo,mayonnaise,soße,sauce,pesto,tabasco,sriracha,remoulade,dressing,sojasauce,maggi,worcestersauce,aioli,barbecuesauce,currysauce,hollandaise
-glas #a5642a #eda52e #fbe3ae|vorrat|p|365|Honig,marmelade,konfitüre,nutella,nussnougatcreme,erdnussbutter,ahornsirup,agavendicksaft,apfelmus,apfelmark,currypaste,tahini,gelee,nusscreme,schokocreme,aufstrich süß,pflaumenmus
-becher #b98a4a #ecd9b4 #c9693f|sonst|f|5|Hummus,aufstrich,tzatziki,guacamole,obazda,kartoffelsalat,krautsalat,fleischsalat,nudelsalat,eiersalat,antipasticreme
+tuete #d9c7a6 #a98a5a #f6eedc|back|p|240|Mehl,grieß,stärke,paniermehl,dinkelmehl,semmelbrösel,speisestärke,panko,backmischung,maismehl,oblaten,kloßteig
+tuete #a9c9dc #4f86a8 #eef5f8|back|p|365|Zucker,backpulver,vanillezucker,natron,puderzucker,süßstoff,erythrit,stevia,sahnesteif,gelatine,puddingpulver,gelierzucker
+tuete #a9603f #7a3f28 #e0a070|vorrat|p|365|Linsen,linse,bohnen,bohne,kichererbsen,bohnenkerne
+dose #d8452f #fbd0c0|vorrat|p|365|Dosentomaten,passierte tomaten,gehackte tomaten,tomatenmark,konserve,mais,thunfisch,kokosmilch,ravioli dose,sauerkraut,baked beans,dose,ananas dose,pfirsiche dose,kondensmilch,thunfischfilets
+glas #4f7a3c #8fb35a #e6efd0|vorrat|p|365|Gewürzgurken,essiggurken,oliven,olive,kapern,cornichons,antipasti,silberzwiebeln,getrocknete tomaten,peperoni glas,senfgurken,spreewaldhof,spreeling
+flasche #d9bd3c #5a7a2e #f6efc8|gewuerz|p|365|Öl,olivenöl,rapsöl,essig,balsamico,sonnenblumenöl,kokosöl,sesamöl,rapsöl,bratöl
+glas #94a3a8 #dfe6e8 #4f86a8|gewuerz|p|365|Salz
+flasche #cf3b2f #f3ede4 #f6d9cc|sosse|p|180|Ketchup,meerrettich,senf,mayo,mayonnaise,soße,sauce,pesto,tabasco,sriracha,remoulade,dressing,sojasauce,maggi,worcestersauce,aioli,barbecuesauce,currysauce,hollandaise,ajvar,salsa,dip,suce,chilisoße,tomatensoße,bratensoße,currypaste,curry-paste,tahini,relish
+glas #a5642a #eda52e #fbe3ae|aufstrich|p|365|Honig,marmelade,konfitüre,nutella,nussnougatcreme,erdnussbutter,ahornsirup,agavendicksaft,apfelmus,apfelmark,gelee,nusscreme,schokocreme,aufstrich süß,pflaumenmus,schmalz,griebenschmalz,erdnusscreme
+becher #b98a4a #ecd9b4 #c9693f|aufstrich|f|5|Hummus,aufstrich,obazda,antipasticreme,streichcreme,brotaufstrich
 nuss|suess|p|180|Nüsse,nuss,mandeln,cashew,studentenfutter,rosinen,walnüsse,haselnüsse,erdnüsse,pistazien,sonnenblumenkerne,kürbiskerne,kerne,trockenobst,macadamia,kokosnuss
 schoko|suess|p|180|Schokolade,schoko,riegel,proteinriegel,milka,ritter sport,lindt,merci,ferrero,twix,snickers,mars,kitkat,duplo,hanuta,kinder riegel,überraschungsei,toblerone,praline,kuvertüre,bounty,corny,kinder bueno,streusel
 keks|suess|p|120|Kekse,keks,cookies,oreo,leibniz,prinzenrolle,lebkuchen,spekulatius,butterkeks,reiswaffeln,zwiebackkeks,knoppers,plätzchen
@@ -361,11 +366,11 @@ sack|drogerie|n|0|Müllbeutel,müllsäcke,biobeutel,mülltüten,gefrierbeutel,m�
 batterie|drogerie|n|0|Batterien,batterie,akkus,knopfzelle
 pille|drogerie|n|0|Tabletten,pflaster,vitamine,ibuprofen,paracetamol,aspirin,magnesium,nasenspray,hustensaft,verband,medikamente,vitamin,omega 3,zink
 pfote|drogerie|n|0|Katzenfutter,hundefutter,katzenstreu,leckerlis,nassfutter,trockenfutter,katzensnacks,hundeleckerli,leckerli,vogelfutter
-teigtasche|vorrat|f|10|Maultaschen,gnocchi,tortellini,ravioli,schupfnudeln,gyoza,dumplings,pierogi,knödel,klöße,spätzle frisch
-frikadelle|fleisch|f|4|Frikadellen,bulette,fleischbällchen,cevapcici,köttbullar,burger patty,patties
+teigtasche|fertig|f|10|Maultaschen,gnocchi,tortellini,ravioli,schupfnudeln,gyoza,dumplings,pierogi,knödel,klöße,spätzle frisch
+frikadelle|fertig|f|4|Frikadellen,bulette,fleischbällchen,cevapcici,köttbullar,burger patty,patties
 burger|brot|p|10|Burgerbrötchen,burger buns,burger,hot dog brötchen
 knaecke|brot|p|180|Knäckebrot,reiscracker,filinchen,wasa
-teig|brot|f|14|Blätterteig,pizzateig,hefeteig,mürbeteig,flammkuchenteig,sonntagsbrötchen,frischteig
+teig|back|f|14|Blätterteig,pizzateig,hefeteig,mürbeteig,flammkuchenteig,sonntagsbrötchen,frischteig
 fenchel|veg|f|10|Fenchel
 spargel #e6e6cc|veg|f|4|Spargel
 lauch|veg|f|10|Lauch,porree,frühlingszwiebel,lauchzwiebel
@@ -373,11 +378,11 @@ rueben #d93f6a #f6a9bd|veg|f|10|Radieschen,rettich
 rueben #8a2a52 #c06a92|veg|f|21|Rote Bete,rote beete,rübe,pastinake,steckrübe
 granatapfel|veg|f|21|Granatapfel
 knolle #7a4a2a #4d2c16|suess|p|120|Datteln,dattel,feige
-streuer #c0522f|vorrat|p|730|Gewürze,gewürz,paprikapulver,currypulver,curry,pfeffer,zimt,oregano,kurkuma,muskat,kreuzkümmel,kümmel,chiliflocken,knoblauchpulver,vanille,lorbeer
-wuerfel|vorrat|p|365|Brühe,brühwürfel,gemüsebrühe,hühnerbrühe,suppenwürfel,fond
-wuerfel|brot|f|14|Hefe,frischhefe
-tuete #d9c7a6 #a98a5a #f6eedc|vorrat|p|365|Trockenhefe
-schale #d9693a #4f86a8|vorrat|p|365|Suppe,eintopf,instantsuppe,tütensuppe,chili con carne
+streuer #c0522f|gewuerz|p|730|Gewürze,gewürz,paprikapulver,currypulver,curry,pfeffer,zimt,oregano,kurkuma,muskat,kreuzkümmel,kümmel,chiliflocken,knoblauchpulver,vanille,lorbeer
+wuerfel|gewuerz|p|365|Brühe,brühwürfel,gemüsebrühe,hühnerbrühe,suppenwürfel,fond
+wuerfel|back|f|14|Hefe,frischhefe
+tuete #d9c7a6 #a98a5a #f6eedc|back|p|365|Trockenhefe
+schale #d9693a #4f86a8|fertig|p|365|Suppe,eintopf,instantsuppe,tütensuppe,chili con carne
 dose #6b4530 #e9c9a0|getraenke|p|365|Kakao,nesquik,trinkschokolade,ovomaltine
 energie #2f4f8f #f5cd45|getraenke|p|270|Energydrink,energy,red bull,monster,rockstar
 becher #3b82c4 #e6f1f8 #d8452f|milch|f|21|Actimel,yakult,trinkjoghurt,activia
@@ -387,7 +392,7 @@ muffin|brot|p|4|Muffins,muffin,cupcake,brownie
 donut|brot|p|2|Donuts,donut,berliner,krapfen
 brezel|brot|p|2|Brezeln,brezel,laugenstange,laugengebäck
 waffel|suess|p|60|Waffeln,waffel
-sushi|sonst|f|1|Sushi,onigiri,nori
+sushi|fertig|f|1|Sushi,onigiri,nori
 windel|drogerie|n|0|Windeln,windel,pampers
 watte|drogerie|n|0|Wattestäbchen,wattepads,q-tips,watte
 box #e39ab8 #fbe9f0 #c9487a|drogerie|n|0|Tampons,tampon,binden,slipeinlagen,o.b.
@@ -397,11 +402,17 @@ blume|drogerie|n|0|Blumen,blumenstrauß,blumenerde,rosen,tulpen,zimmerpflanze
 geschenk|drogerie|n|0|Geschenk,geschenkpapier,geschenkband,grußkarte,geburtstagskarte
 lampe|drogerie|n|0|Glühbirne,led-lampe,lampe
 folie #4f86a8|drogerie|n|0|Alufolie,frischhaltefolie,backpapier,butterbrotpapier
-glas #7fb7a0 #f3e3c4 #eaf4ef|vorrat|p|270|Babynahrung,babybrei,babygläschen,babymilch,pre milch,milchpulver,folgemilch,hipp`.split('\n').map(l=>{const [e,c,p,d,k]=l.split('|'),w=k.split(',');return {e,cat:c,place:{f:'fridge',g:'freezer',p:'pantry',n:'none'}[p],days:+d,name:w[0],keys:w.map(x=>x.toLowerCase())};});
+glas #7fb7a0 #f3e3c4 #eaf4ef|vorrat|p|270|Babynahrung,babybrei,babygläschen,babymilch,pre milch,milchpulver,folgemilch,hipp
+brokkoli|veg|g|180|Gemüse,gemüsemischung,gemüsepfanne,buttergemüse,kaisergemüse,suppengemüse,suppengrün,iglo gemüse
+salat|veg|g|180|Rahmspinat,blattspinat tk
+dose #7dbb5a #e3f3cf|veg|p|365|Erbsen,erbse
+becher #7dbb5a #eef6e0 #5fa64f|sosse|f|5|Tzatziki,guacamole,kräuterdip,knoblauchdip
+schale #f0dfae #7f93a8|fertig|f|5|Kartoffelsalat,krautsalat,fleischsalat,nudelsalat,eiersalat,fertiggericht,mikrowellengericht
+flasche #8fc7e6 #3b82b5 #e6f4fb|getraenke|f|21|Ingwershot,shot`.split('\n').map(l=>{const [e,c,p,d,k]=l.split('|'),w=k.split(',');return {e,cat:c,place:{f:'fridge',g:'freezer',p:'pantry',n:'none'}[p],days:+d,name:w[0],keys:w.map(x=>x.toLowerCase())};});
 const KEYS=RULES.flatMap(r=>r.keys.map(k=>({k,r})));
 /* Deutsch: das Ende eines zusammengesetzten Worts entscheidet (Apfel|saft), bei gleichem Ende das längere Stichwort (Butter|milch) */
 /* „TK Himbeeren“: Bild bleibt, Ort und Gruppe sind tiefgekühlt */
-function detect(name){const r=detectRaw(name);return /(^|[ -])tk([ -]|$)|tiefk|gefroren/i.test(name)?{...(r||RULES.find(x=>x.name==='Fischstäbchen')),cat:'tk',place:'freezer',days:180}:r;}
+function detect(name){const r=detectRaw(name);return /(^|[ -])tk([ -]|$)|tiefk|gefroren/i.test(name)?{...(r||RULES.find(x=>x.name==='Gemüse')),place:'freezer',days:180}:r;}
 function detectRaw(name){
   const s=name.toLowerCase().split(/ mit | ohne | in | aus | für |[(]|,/)[0].trim();if(!s)return null;
   let best=null;
@@ -413,9 +424,9 @@ function detectRaw(name){
     for(const x of KEYS){const i=w.lastIndexOf(x.k);if(i<0)continue;const end=i+x.k.length;
       if(x.k.length<=2?!(w===x.k||(x.k==='öl'&&end===w.length)):x.k.length===3&&end!==w.length)continue;
       if(!b||end>b.end+2||(end>=b.end-2&&x.k.length>b.k.length))b={end,k:x.k,r:x.r};}
-    if(b)hits.push(b.r);
+    if(b)hits.push({r:b.r,weak:b.k==='creme'||!/^(e|n|en|er|s|es|chen)?$/.test(w.slice(b.end))});
   }
-  const strong=hits.filter(r=>r.cat!=='veg');return (strong.length?strong:hits).pop()||null;
+  const sure=hits.filter(x=>!x.weak),pool=(sure.length?sure:hits).map(x=>x.r),main=pool.filter(r=>r.cat!=='veg');return (main.length?main:pool).pop()||null;
 }
 
 /* ---------- Helfer ---------- */
@@ -443,7 +454,7 @@ let chain=Promise.resolve();
 function write(coll,id,op,data){
   const path=coll+'/'+id,now=overlay[path]?overlay[path].doc:server[coll][id];
   const doc=op==='delete'?null:op==='set'?{id,...data}:{...now,...data,id};
-  if(!db)return;if(false){if(doc)server[coll][id]=doc;else delete server[coll][id];ls.set('vorrat.local4',JSON.stringify(server));rebuild();return;}
+  if(!db)return;note(coll,now,doc);if(false){if(doc)server[coll][id]=doc;else delete server[coll][id];ls.set('vorrat.local4',JSON.stringify(server));rebuild();return;}
   const mine=overlay[path]={doc};busy++;rebuild();
   const drop=()=>{if(overlay[path]===mine){delete overlay[path];rebuild();}};
   chain=chain.then(async()=>{
@@ -458,14 +469,24 @@ const put=it=>write('items',it.id,'set',strip(it)),patch=(it,p)=>write('items',i
 
 /* ---------- Zuordnung: Gelerntes geht vor Warenkunde, danach zählt die Gruppe ---------- */
 const PICS=Object.fromEntries(RULES.map(r=>[r.name,r.e]));
+/* Fleisch und Fisch: immer derselbe kurze Vorschlag, längere Zeiten werden nicht gemerkt */
+const FRESH=4;
+/* Selbst gewählte Kategorien gelten. Frühere Wahl aus der Zeit vor Käse, Wurst, Soßen usw. wandert in die passende neue. */
+const SPLIT={milch:['kaese'],fleisch:['wurst','fertig'],vorrat:['sosse','aufstrich','gewuerz','back','fertig','veg'],brot:['back']};
+function catFor(l,r,cat){
+  const ok=c=>c&&c!=='sonst'&&CATDEF[c]?c:null;
+  if(l&&l.own&&CATDEF[l.cat]&&(l.v===2||(l.cat!=='sonst'&&!(r&&(SPLIT[l.cat]||[]).includes(r.cat)))))return l.cat;
+  return (r&&r.cat)||ok(l&&l.cat)||ok(cat)||'sonst';
+}
+const meaty=c=>c==='fleisch'||c==='wurst';
 function info(name,cat){
-  const l=places[pkey(name)],r=detect(name),c=(l&&CATS[l.cat]&&(l.own||l.cat!=='sonst')&&l.cat)||(cat&&cat!=='sonst'&&CATS[cat]&&cat)||(r&&r.cat)||'sonst',d=CATDEF[c],same=r&&r.cat===c;
-  return {cat:c,place:(l&&PLACE[l.place]&&l.place)||(same?r.place:d[1]),days:(l&&l.days)||(same?r.days:d[2]),pic:(l&&Object.hasOwn(PICS,l.pic)&&PICS[l.pic])||(r&&(same||c==='sonst')?r.e:d[0]),known:!!((l&&(l.place||l.own||l.cat!=='sonst'))||r||c!=='sonst')};
+  const l=places[pkey(name)],r=detect(name),c=catFor(l,r,cat),d=CATDEF[c],same=r&&r.cat===c;
+  return {cat:c,place:(l&&PLACE[l.place]&&l.place)||(same?r.place:d[1]),days:meaty(c)?(r&&(r.name==='Tofu'||!meaty(r.cat))?r.days:FRESH):(l&&l.days)||(same?r.days:d[2]),pic:(l&&Object.hasOwn(PICS,l.pic)&&PICS[l.pic])||(r?r.e:d[0]),known:!!(r||(l&&(l.place||l.own))||c!=='sonst')};
 }
 const inf=it=>{const i=info(it.name,it.cat);if(PLACE[it.place])i.place=it.place;return i;};
 const same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
 function learn(name,p){const k=pkey(name),o=places[k]||{};write('places',k,'set',{...strip(o),name,...p});}
-function keep(it,place){const i=info(it.name,it.cat);if(place==='freezer')return i.cat==='tk'?i.days:/hack|mett|lachs|fisch|garnele|wurst|würst/i.test(it.name)?90:ICE[i.cat]||120;if(place==='fridge'&&(i.cat==='tk'||it.status==='freezer'))return 2;return i.days||(place==='pantry'?180:7);}
+function keep(it,place){const i=info(it.name,it.cat);if(place==='freezer')return i.place==='freezer'?i.days:/hack|mett|lachs|fisch|garnele/i.test(it.name)?90:ICE[i.cat]||120;if(place==='fridge'&&(i.place==='freezer'||it.status==='freezer'))return 2;return i.days||(place==='pantry'?180:7);}
 function stock(it,place,days){const n=days||keep(it,place);return {status:place,cart:false,boughtAt:today(),days:n,expires:addDays(today(),n)};}
 const curList=()=>lists.find(l=>l.id===cur)||lists[0]||null;
 const listOf=it=>it.listId||(lists[0]&&lists[0].id),here=it=>it.status==='list'&&curList()&&listOf(it)===curList().id;
@@ -520,13 +541,13 @@ function form(o){
   s.setName=v=>{const i=info(v);if(!s.own)s.setCat(i.cat);if(!s.touched)s.setPlace(i.place);s.onpic();};
   s.onpic=()=>{const r=detect(name.value);face.replaceChildren(pic(s.pic?PICS[s.pic]:s.own?(r&&r.cat===s.cat?r.e:CATDEF[s.cat][0]):info(name.value,s.cat).pic));};
   name.addEventListener('input',e=>{s.typed=true;s.setName(e.target.value);});
-  const q=text('f-qty',o.qty,o.stored?'1':'z. B. 500 g'),step=k=>{const v=num(q.value)||(q.value.trim()?null:{n:1,u:''});if(!v)return;const g=/^(g|ml)$/i.test(v.u)?(v.n>500||(v.n===500&&k>0)?100:50):/^(kg|l|liter)$/i.test(v.u)?.5:1;q.value=(String(Math.max(0,Math.round((v.n+k*g)*100)/100)).replace('.',',')+' '+v.u).trim();};
+  const q=text('f-qty',qfix(o.qty),o.stored?'1':'z. B. 500 g'),step=k=>{const v=num(q.value)||(q.value.trim()?null:{n:1,u:''});if(!v)return;const g=/^(g|ml)$/i.test(v.u)?(v.n>500||(v.n===500&&k>0)?100:50):/^(kg|l|liter)$/i.test(v.u)?.5:1;q.value=(String(Math.max(0,Math.round((v.n+k*g)*100)/100)).replace('.',',')+' '+v.u).trim();};
   const row={qty:line('f-qty','Menge',q,o.stored?h('span',{class:'pm'},h('button',{type:'button','aria-label':'Weniger',onclick:()=>step(-1)},'−'),h('button',{type:'button','aria-label':'Mehr',onclick:()=>step(1)},'+')):null),
     note:line('f-note','Notiz',text('f-note',o.note,'keine')),place:line('f-place',o.stored?'Liegt in':'Kommt in',g),cat:line('f-cat','Kategorie',cs),
     staple:h('div',{class:'fr'},h('span',{class:'lab'},'Grundvorrat',h('small',null,'Verbraucht? Dann kommt es auf die Liste')),sw(isStaple(o.name||''),v=>{s.staple=v;},'Grundvorrat'))};
   const more=h('div',{hidden:true},row.note,row.cat,o.stored||o.scan?null:row.place,row.staple),tog=h('button',{class:'more',type:'button','aria-expanded':'false',onclick:()=>{more.hidden=!more.hidden;tog.setAttribute('aria-expanded',String(!more.hidden));tog.firstChild.textContent=more.hidden?'Mehr':'Weniger';}},h('span',null,'Mehr'));
   s.el=[row.qty,o.stored||o.scan?row.place:null,tog,more];
-  s.teach=()=>({cat:s.cat,...(s.own?{own:true}:{}),...(s.pic?{pic:s.pic}:{}),...(s.staple!==undefined?{staple:s.staple}:{})});
+  s.teach=()=>({cat:s.cat,...(s.own?{own:true,v:2}:{}),...(s.pic?{pic:s.pic}:{}),...(s.staple!==undefined?{staple:s.staple}:{})});
   s.read=()=>({name:cap($('f-name').value),qty:$('f-qty').value.trim(),note:$('f-note').value.trim(),cat:s.cat});
   return s;
 }
@@ -548,7 +569,7 @@ function edit(it,n=1){
       if(moved&&!ice&&f.place!=='none')l.place=f.place;
       if(e!==it.expires){
         if(moved)p.boughtAt=today();const n=span(p.boughtAt||it.boughtAt||today(),e);p.days=n;
-        if(n>0&&!moved&&!ice){l.days=n;teach=true;}
+        if(n>0&&!moved&&!ice&&!meaty(f.cat)){l.days=n;teach=true;}
       }
       if(f.place!=='none')p.status=f.place;
     }
@@ -563,6 +584,12 @@ function staples(){
   sheet(h('h2',{class:'sh'},'Grundvorrat',xbtn()),h('p',null,'Ist etwas davon verbraucht, steht es sofort wieder auf der Einkaufsliste.'),
     all.map(p=>h('div',{class:'fin'},pic(info(p.name).pic),h('div',{class:'nm'},p.name),sw(true,v=>learn(p.name,{staple:v}),p.name))),
     h('form',{class:'fr',style:'border:0',onsubmit:e=>{e.preventDefault();const n=cap(inp.value);if(!n)return;learn(n,{staple:true});staples();$('st-n').focus();if(!have(n)&&!listed(n)){restock(n);toast(n+' fehlt gerade und steht jetzt auf der Liste.');}}},inp,h('button',{class:'ok2',type:'submit'},'Hinzufügen')));
+}
+function myLists(){
+  const l=curList(),n=x=>items.filter(i=>i.status==='list'&&!i.cart&&listOf(i)===x.id).length;
+  sheet(h('h2',{class:'sh'},'Meine Listen',xbtn()),
+    lists.map(x=>h('div',{class:'ml'},h('button',{class:'mlb',type:'button','aria-current':l&&x.id===l.id?'true':null,onclick:()=>{cur=x.id;ls.set('vorrat.list',cur);close();render();scrollTo(0,0);}},h('span',null,x.name),h('small',null,n(x)?n(x)+' offen':'leer')),h('button',{class:'opt',type:'button','aria-label':x.name+' umbenennen oder löschen',onclick:()=>editList(x)},svg('M5 12h.01M12 12h.01M19 12h.01',3,20)))),
+    h('button',{class:'li ac',type:'button',onclick:()=>editList(null)},'Neue Liste'));
 }
 function editList(l){
   let sure=false;const open=l?items.filter(i=>i.status==='list'&&listOf(i)===l.id):[];
@@ -579,7 +606,7 @@ function settings(){
     line('s-warn','Warnung',pick(String(warn),k=>{warn=+k;ls.set('vorrat.warn',k);render();},'s-warn',{0:'Keine',1:'1 Tag vorher',2:'2 Tage vorher',3:'3 Tage vorher',5:'5 Tage vorher'})),
     line('s-gr','Kategorien',pick(groupsOn?'1':'0',k=>{groupsOn=k==='1';ls.set('vorrat.groups',k);render();},'s-gr',{1:'Anzeigen',0:'Ausblenden'})),
     h('div',{class:'fr'},h('label',null,'Geräte'),h('span',{class:'val'},navigator.onLine===false?'Offline':'Synchron')),
-    go('Grundvorrat',staples,'go'),go('Familie einladen',invite,'go'),h('h3',null,'Listen'),lists.map(l=>go(l.name,()=>editList(l),'go')),go('Neue Liste',()=>editList(null),'ac'),
+    go('Grundvorrat',staples,'go'),go('Familie einladen',invite,'go'),chef()?go('Mitglieder',members,'go'):null,go('Aktivitäten',activity,'go'),go('Dein Name',myName,'go'),
     ex.length?go('Beispiele entfernen',()=>{ex.forEach(del);close();toast('Beispiele entfernt.','Rückgängig',()=>ex.forEach(put));},'mu'):null,
     go('Sicherung speichern',backup,'mu'),go('Zugriffsschutz prüfen',()=>{close();toast('Wird geprüft …');probe();},'mu'),
     h('p',{class:'foot2'},'Produktdaten: ',h('a',{href:'https://world.openfoodfacts.org',target:'_blank',rel:'noopener'},'Open Food Facts'),' (ODbL)'));
@@ -623,7 +650,8 @@ function tip(k){if(!tips[k]){tips[k]='1';ls.set('vorrat.t.'+k,'1');}}
 
 /* ---------- Anzeige ---------- */
 const svg=(p,w,z)=>{const t=document.createElement('template');t.innerHTML='<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" aria-hidden="true"><path d="'+p+'"/></svg>';return t.content.firstChild;};
-const sub=it=>[it.qty,it.note,it.sample&&'Beispiel'].filter(Boolean).join(' · ');
+const qfix=q=>String(q||'').replace(/\s*(unknown|pcs)\b/gi,'').trim();
+const sub=it=>[qfix(it.qty),it.note,it.sample&&'Beispiel'].filter(Boolean).join(' · ');
 const hint=t=>h('p',{class:'hint'},t);
 function listRow(it){
   const main=h('button',{class:'main',type:'button','aria-label':it.name+(it.cart?' zurück auf die Liste':' in den Wagen')},pic(inf(it).pic),h('span',{class:'nm'},it.name));
@@ -650,7 +678,13 @@ function stockRow({it,n}){
   const row=h('div',{class:'row','data-k':it.id},front,h('button',{class:'sr',type:'button',onclick:()=>takeOut(it)},it.name+' verbraucht'));
   gestures(row,front,{word:'Verbraucht',tap:()=>edit(it,n),hold:()=>edit(it,n),swipe:()=>takeOut(it)});return row;
 }
+/* Sucht in allen drei Bereichen, der offene kommt zuerst. Auch Kategorien und Notizen zählen. */
+function viewFind(q){
+  const hit=x=>[x.it.name,x.it.note,CATN[inf(x.it).cat]].join(' ').toLowerCase().includes(q),out=[tab,...STORE.filter(k=>k!==tab)].map(k=>[k,bundle(k).filter(hit)]).filter(x=>x[1].length);
+  return out.length?h('div',{class:'stock'},out.map(([k,a])=>h('section',{class:'g'},h('h2',{class:'gh'},PLACE[k]),a.map(stockRow)))):hint('Nichts gefunden. Weder im Kühlschrank noch im TK oder Vorrat.');
+}
 function viewStock(k){
+  const q=$('fi').value.trim().toLowerCase();if(q)return [viewFind(q)];
   const a=bundle(k);if(!a.length)return [empty({fridge:['kaese','becher #c9487a #f8dfe8 #c9487a','paprika'],freezer:['pizza','stern','eis'],pantry:['tuete #f0c25a #2f6fa8 #fbe9b8','dose #d8452f #fbd0c0','glas #a5642a #eda52e #fbe3ae']}[k],'Im '+PLACE[k]+' ist noch nichts.','Etwas hineinlegen')];
   const soon=a.filter(x=>soonish(diff(x.it.expires))),rest=a.filter(x=>!soonish(diff(x.it.expires)));
   return [h('div',{class:'stock'},soon.map(stockRow),soon.length&&rest.length?h('div',{class:'shelf','aria-hidden':'true'}):null,grouped(rest,x=>inf(x.it).cat,stockRow)),!tips.swipe?hint('Aufgebraucht? Wisch die Zeile nach links.'):null];
@@ -660,8 +694,8 @@ function render(){
   if(busyDrag){later=true;return;}
   renderSync();
   const old=new Map();if(!calm())for(const e of document.querySelectorAll('#view [data-k]'))old.set(e.dataset.k,e.getBoundingClientRect());
-  document.body.dataset.tab=tab;const l=curList(),nx=$('names').scrollLeft;
-  $('names').replaceChildren(...(tab==='list'?[...lists.map(x=>h('button',{type:'button','aria-pressed':String(!!l&&x.id===l.id),onclick:()=>{if(l&&x.id===l.id)editList(x);else{cur=x.id;ls.set('vorrat.list',cur);render();}}},x.name))]:[h('h1',null,PLACE[tab])]));$('names').scrollLeft=nx;
+  document.body.dataset.tab=tab;const l=curList();
+  $('names').replaceChildren(tab==='list'?h('button',{class:'lb',type:'button','aria-label':'Meine Listen, gerade '+(l?l.name:'keine'),onclick:myLists},h('span',null,l?l.name:'Meine Listen'),svg('M6 9l6 6 6-6',2.2,22)):h('h1',null,PLACE[tab]));$('find').hidden=tab==='list';
   for(const k of TABS){if(k===tab)$('t-'+k).setAttribute('aria-current','page');else $('t-'+k).removeAttribute('aria-current');if(k!=='list')$('e-'+k).hidden=!items.some(i=>i.status===k&&i.expires&&soonish(diff(i.expires)));}
   if(mode!=='wait')$('view').replaceChildren(...(tab==='list'?viewList():viewStock(tab)).flat(9).filter(Boolean));
   const cart=items.filter(i=>here(i)&&i.cart);$('cb').hidden=tab!=='list'||!cart.length;
@@ -670,7 +704,7 @@ function render(){
   /* Abgehaktes gleitet sichtbar an seinen neuen Platz, der Rest rückt nach */
   for(const e of document.querySelectorAll('#view [data-k]')){const a=old.get(e.dataset.k);if(!a)continue;const b=e.getBoundingClientRect(),x=a.left-b.left,y=a.top-b.top;if(Math.abs(x)+Math.abs(y)>3)e.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.25,1)'});}
 }
-function setTab(n){tab=n;closeAdder();$('view').replaceChildren();render();scrollTo(0,0);}
+function setTab(n){tab=n;$('fi').value='';closeAdder();$('view').replaceChildren();render();scrollTo(0,0);}
 
 /* ---------- Aufschreiben ---------- */
 let did='';
@@ -686,6 +720,8 @@ function suggest(){
   if(q)$('sg').replaceChildren(grid(out.slice(0,12)));
   else{const top=out.slice(0,12),rest=out.slice(12);$('sg').replaceChildren(h('h2',{class:'gh'},'Oft gekauft'),grid(top),...CAT.map(c=>{const a=rest.filter(n=>info(n).cat===c);return a.length?h('section',null,h('h2',{class:'gh'},CATN[c]),grid(a)):null;}).filter(Boolean));}
 }
+$('fi').addEventListener('input',render);
+$('fi').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur();});
 $('ai').addEventListener('input',()=>{did='';suggest();});
 $('af').addEventListener('submit',e=>{e.preventDefault();const p=parseLine($('ai').value);if(!p.length){closeAdder();return;}const r=p.map(x=>add(x.name,{qty:x.qty}));did=r.length>1?r.length+' Artikel aufgenommen':r[0];$('ai').value='';suggest();});
 $('ax').addEventListener('click',()=>{for(const x of parseLine($('ai').value))add(x.name,{qty:x.qty});closeAdder();});
@@ -749,7 +785,7 @@ $('photo').addEventListener('change',async e=>{
 });
 function found(code){product(code,null);}
 /* Open Food Facts und die Schwesterdatenbanken für Kosmetik und Haushalt. Kein Konto, kein Schlüssel. */
-const TAGS=[['tk',/frozen/],['milch',/dairies|milks|yogurts|cheeses|eggs|creams|plant-based-milk/],['fleisch',/meats|hams|sausages|fishes|seafood|meat-alternatives/],['getraenke',/beverages|waters|juices|coffees|teas|beers|wines/],['brot',/breads|pastries|viennoiseries|cakes/],['suess',/snacks|chocolates|candies|biscuits|confectioneries|nuts/],['veg',/fresh-(vegetables|fruits)/]];
+const TAGS=[['eis',/ice-creams|sorbets/],['kaese',/cheeses/],['milch',/dairies|milks|yogurts|eggs|creams|butters|plant-based-milk/],['wurst',/sausages|hams|salamis|cured|prepared-meats|bacons/],['fleisch',/meats|fishes|seafood|meat-alternatives/],['sosse',/sauces|condiments|mustards|mayonnaises|ketchups|dips/],['aufstrich',/spreads|jams|honeys/],['gewuerz',/vegetable-oils|vinegars|spices|salts|broths/],['back',/flours|sugars|baking/],['fertig',/meals|pizzas|soups|frozen/],['getraenke',/(^| )en:(beverages|waters|juices|coffees|teas|beers|wines)/],['brot',/breads|pastries|viennoiseries|cakes/],['suess',/snacks|chocolates|candies|biscuits|confectioneries|nuts/],['veg',/fresh-(vegetables|fruits)/]];
 async function lookup(code,signal){
   let reached=false;
   for(const [host,cat] of [['openfoodfacts',null],['openbeautyfacts','drogerie'],['openproductsfacts','drogerie']]){
@@ -757,7 +793,7 @@ async function lookup(code,signal){
     try{const r=await fetch('https://world.'+host+'.org/api/v3/product/'+code+'?fields=product_name,product_name_de,brands,quantity,categories_tags',{signal,credentials:'omit'});j=await r.json();reached=true;}catch(e){if(signal.aborted)throw e;continue;}
     const p=j&&j.product,n=p&&String(p.product_name_de||p.product_name||'').trim();if(!n)continue;
     const b=String(p.brands||'').split(',')[0].trim(),t=(Array.isArray(p.categories_tags)?p.categories_tags:[]).join(' '),g=TAGS.find(x=>x[1].test(t));
-    return {found:true,name:(b&&!n.toLowerCase().includes(b.toLowerCase())?b+' '+n:n).slice(0,60),qty:String(p.quantity||'').slice(0,30),cat:cat||(g?g[0]:'vorrat')};
+    return {found:true,name:(b&&!n.toLowerCase().includes(b.toLowerCase())?b+' '+n:n).slice(0,60),qty:qfix(p.quantity).slice(0,30),cat:cat||(g?g[0]:'vorrat')};
   }
   if(!reached)throw new Error('offline');return null;
 }
@@ -825,9 +861,9 @@ function founder(){
   }},'Haushalt anlegen');
   gate(h('h1',null,'Neuer Haushalt'),h('p',null,'Das macht nur eine Person. Alle anderen lädst du danach mit einem Link ein.'),b,pickf,f,st,h('button',{class:'gl',type:'button',onclick:()=>welcome()},'Zurück'));
 }
-async function tryJoin(k){try{await soon(FB.join(k),20000);entered(k);return '';}catch(e){return why(e)||'Dieser Einladungslink gilt nicht. Lass dir einen neuen schicken.';}}
+async function tryJoin(k){try{await soon(FB.join(k,ls.get('vorrat.name')),20000);entered(k);return '';}catch(e){return why(e)||'Dieser Einladungslink gilt nicht. Lass dir einen neuen schicken.';}}
 /* Der Schlüssel bleibt in der Adresse: So findet auch das Symbol auf dem iPhone-Homescreen den Haushalt wieder. */
-function entered(k){if(k){ls.set('vorrat.key',k);history.replaceState(null,'','#k='+k);}ls.set('vorrat.in','1');$('gate').hidden=true;listen();if(!standalone()&&!ls.get('vorrat.t.home'))setTimeout(homeHint,1500);}
+function entered(k){if(k){ls.set('vorrat.key',k);history.replaceState(null,'','#k='+k);}ls.set('vorrat.in','1');$('gate').hidden=true;listen();watchMe();if(!standalone()&&!ls.get('vorrat.t.home'))setTimeout(homeHint,1500);}
 async function probe(){let ok=false,known=true;try{ok=await soon(FB.guarded(FIREBASE_CONFIG),25000);}catch(e){known=false;}
   if(known&&!ok)sheet(h('h2',null,'Achtung: nicht geschützt'),h('p',null,'Fremde könnten eure Listen lesen oder ändern. Füge die Sicherheitsregeln in Firebase noch einmal ein und veröffentliche sie. Lade vorher niemanden ein.'),h('div',{class:'acts'},btn('Verstanden','',close),btn('Neu prüfen','p',()=>{close();probe();})));
   else toast(ok?'Geprüft: Fremde haben keinen Zugriff.':'Der Schutz konnte nicht geprüft werden. Hol das in den Einstellungen nach.');}
@@ -842,13 +878,85 @@ async function invite(){
 }
 function backup(){const o={};for(const c of COLL)o[c]=server[c];const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'})),download:'vorrat-sicherung-'+today()+'.json'});document.body.append(a);a.click();a.remove();}
 
+/* ---------- Mitglieder ---------- */
+let ME={},watching=false,told=false,leaving=false;
+function watchMe(){
+  if(watching)return;watching=true;
+  FB.me(d=>{
+    if(!d){gone();return;}
+    ME=d;let n=ls.get('vorrat.name');
+    if(d.name&&!n){n=d.name;ls.set('vorrat.name',n);}
+    if(!n){askName();return;}
+    if(!told&&(d.name!==n||d.seen!==today())){told=true;FB.setMe({name:n,seen:today()}).catch(()=>{});}
+  });
+}
+/* Eintrag fehlt auf dem Server: mit gültigem Schlüssel still wieder beitreten, sonst wurde das Gerät entfernt */
+async function gone(){
+  if(leaving)return;leaving=true;const ks=[...new Set([keyIn(location.hash),ls.get('vorrat.key')].filter(Boolean))];
+  for(const k of ks){try{await soon(FB.join(k,ls.get('vorrat.name')),20000);entered(k);leaving=false;return;}catch(e){if(e.code!=='permission-denied'){leaving=false;return;}}}
+  for(const x of ['vorrat.key','vorrat.in'])ls.set(x,'');ls.set('vorrat.out','1');
+  try{await soon(FB.forget(),4000);}catch(e){}
+  history.replaceState(null,'',location.pathname);location.reload();
+}
+function askName(){
+  if(!$('gate').hidden&&$('g-n'))return;
+  const inp=h('input',{id:'g-n',placeholder:'Dein Name','aria-label':'Dein Name',maxlength:30,autocomplete:'given-name',enterkeyhint:'done'}),st=h('p',{class:'gm',role:'status'}),ok=()=>{const n=inp.value.trim();if(!n){st.textContent='Trag bitte deinen Namen ein.';inp.focus();return;}saveName(n);$('gate').hidden=true;};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')ok();});
+  gate(h('h1',null,'Wie heißt du?'),h('p',null,'So sieht die Familie, wer etwas aufgeschrieben oder verbraucht hat.'),inp,h('button',{class:'big',type:'button',onclick:ok},'Weiter'),st);
+}
+function saveName(n){ls.set('vorrat.name',n);told=true;FB.setMe({name:n,seen:today()}).catch(()=>{});}
+function myName(){
+  const save=()=>{const n=$('f-me').value.trim();if(!n){$('f-me').focus();return;}saveName(n.slice(0,30));close();toast('Name gespeichert.');};
+  sheet(h('h2',{class:'sh'},'Dein Name',xbtn()),field('f-me','Name',ls.get('vorrat.name')||'','z. B. Mama'),h('p',{class:'foot2'},'Geräte-ID: '+FB.id()),h('div',{class:'acts'},btn('Abbrechen','',close),btn('Speichern','p',save)));
+}
+const chef=()=>ME.chef===true||ME.chef==='true';
+const dayName=t=>{const d=new Date(t),k=x=>x.toDateString(),y=new Date();y.setDate(y.getDate()-1);return k(d)===k(new Date())?'heute':k(d)===k(y)?'gestern':d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'});};
+async function members(){
+  sheet(h('h2',{class:'sh'},'Mitglieder',xbtn()),h('p',{id:'mb'},'Wird geladen …'));let a;
+  try{a=await soon(FB.members(),12000);}catch(e){if($('mb'))$('mb').textContent=e.code==='permission-denied'?'Das darf nur der Chef sehen.':'Dafür brauchst du kurz Internet.';return;}
+  if(!$('mb'))return;
+  a.sort((x,y)=>(y.id===FB.id())-(x.id===FB.id())||(x.name||'~').localeCompare(y.name||'~','de'));
+  sheet(h('h2',{class:'sh'},'Mitglieder',xbtn()),a.map(m=>h('div',{class:'mb'},h('div',null,h('b',null,m.name||'Noch ohne Namen'),h('small',null,[m.id===FB.id()?'Dieses Gerät':m.chef?'Chef':null,'seit '+dayName(m.at),m.seen?'zuletzt '+dayName(m.seen+'T12:00'):null].filter(Boolean).join(' · '))),m.id===FB.id()?null:h('button',{type:'button','aria-label':(m.name||'Mitglied ohne Namen')+' entfernen',onclick:()=>kickAsk(m)},'Entfernen'))),
+    h('p',{class:'foot2'},'Jedes Gerät und jeder Browser zählt einzeln.'));
+}
+function kickAsk(m){
+  const st=h('p',{class:'gm',role:'status'}),b=btn('Entfernen','d',async()=>{b.disabled=true;st.textContent='Einen Moment …';const k=newKey();
+    try{await soon(FB.kick(m.id,k),15000);}catch(e){b.disabled=false;st.textContent=e.code==='permission-denied'?'Das darf nur der Chef.':'Das hat nicht geklappt. Prüfe dein Internet und schau dann noch einmal in die Mitglieder.';return;}
+    ls.set('vorrat.key',k);history.replaceState(null,'','#k='+k);await members();toast((m.name||'Das Gerät')+' ist entfernt.');});
+  sheet(h('h2',null,(m.name||'Gerät ohne Namen')+' entfernen?'),h('p',null,'Der Zugriff endet sofort. Der bisherige Einladungslink gilt dann nicht mehr. Alle anderen bleiben drin.'),st,h('div',{class:'acts'},btn('Abbrechen','',members),b));
+}
+/* ---------- Aktivitäten ---------- */
+const INTO={fridge:'in den Kühlschrank gelegt',freezer:'ins TK gelegt',pantry:'in den Vorrat gelegt'};
+function note(c,a,b){
+  const o=b||a;if(!o||!o.name)return;let act='',where='';const L=x=>(lists.find(l=>l.id===listOf(x))||{}).name||'';
+  if(c==='lists'){if(a&&b)return;act=b?'newlist':'dellist';}
+  else if(c!=='items')return;
+  else if(!b){act=a.status!=='list'?'use':a.cart?'buy':'rem';where=a.status==='list'?L(a):a.status;}
+  else if(a&&a.status===b.status&&(b.status!=='list'||listOf(a)===listOf(b)))return;
+  else if(b.status==='list'){act='add';where=L(b);}
+  else{act='in';where=b.status;}
+  FB.log({at:Date.now(),who:ls.get('vorrat.name')||'',act,where,name:o.name});
+}
+const did2=e=>({add:'auf '+(e.where||'die Liste')+' gesetzt',rem:'von '+(e.where||'der Liste')+' gestrichen',buy:'gekauft',use:'verbraucht'+(PLACE[e.where]?' ('+PLACE[e.where]+')':''),in:INTO[e.where]||'eingeräumt',newlist:'als Liste angelegt',dellist:'als Liste gelöscht'})[e.act]||'';
+async function activity(){
+  sheet(h('h2',{class:'sh'},'Aktivitäten',xbtn()),h('p',{id:'ak'},'Wird geladen …'));let a;
+  try{a=await soon(FB.logs(),12000);}catch(e){if($('ak'))$('ak').textContent='Dafür brauchst du kurz Internet.';return;}
+  if(!$('ak'))return;const from=Date.now()-30*864e5,g=[];
+  /* Gleiches von derselben Person innerhalb von zehn Minuten wird eine Zeile */
+  for(const e of a){if(!(e.at>from))continue;const l=g[g.length-1];if(l&&l.who===e.who&&l.act===e.act&&l.where===e.where&&l.last-e.at<6e5&&dayName(l.at)===dayName(e.at)){l.names.push(e.name);l.last=e.at;}else g.push({...e,names:[e.name],last:e.at});}
+  let day='';const out=[];
+  for(const e of g){const d=dayName(e.at);if(d!==day){day=d;out.push(h('h2',{class:'gh'},cap(d)));}out.push(h('div',{class:'ak'},h('div',null,h('b',null,[...new Set(e.names)].join(', ')),h('small',null,(e.who||'Jemand')+' · '+did2(e))),h('time',null,new Date(e.at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))));}
+  sheet(h('h2',{class:'sh'},'Aktivitäten',xbtn()),out.length?out:h('p',null,'Noch nichts passiert. Ab jetzt steht hier, wer was aufgeschrieben, eingeräumt oder verbraucht hat.'),out.length?h('p',{class:'foot2'},'Die letzten 30 Tage.'):null);
+}
+function sweep(){if(ls.get('vorrat.sweep')===today())return;ls.set('vorrat.sweep',today());setTimeout(()=>FB.sweep(Date.now()-31*864e5).catch(()=>{}),8000);}
+
 /* ---------- Start ---------- */
 let on=false;
 function listen(){
   if(on)return;on=true;db=FB.data;const got={};
   const slow=setTimeout(()=>{if(mode==='wait')$('view').replaceChildren(hint('Noch keine Daten. Prüfe dein Internet.'));},12000);
   for(const c of COLL)db.collection(c).onSnapshot(s=>{server[c]=Object.fromEntries(s.docs.map(x=>[x.id,{...x.data(),id:x.id}]));got[c]=1;if(COLL.every(k=>got[k])){clearTimeout(slow);mode='db';rebuild();}},
-    e=>{on=false;if(e.code==='permission-denied'){ls.set('vorrat.in','');mode='wait';welcome('Dieses Gerät hat keinen Zugriff mehr. Öffne den Einladungslink noch einmal.');}else{failed=true;renderSync();}});
+    e=>{on=false;if(leaving)return;if(e.code==='permission-denied'){mode='wait';FB.isMember().then(m=>{if(!m)gone();else welcome('Die Datenbank lehnt den Zugriff ab. Prüfe die Regeln in Firebase.');}).catch(()=>welcome('Dieses Gerät hat gerade keinen Zugriff. Öffne den Einladungslink noch einmal.'));}else{failed=true;renderSync();}});
 }
 render();
 (async()=>{
@@ -856,13 +964,15 @@ render();
   if(!window.FIREBASE_CONFIG||!FIREBASE_CONFIG.projectId){gate(h('h1',null,'Fast fertig'),h('p',null,'In der Datei config.js fehlen noch die Zugangsdaten aus Firebase.'));return;}
   const was=ls.get('vorrat.in')==='1';
   try{await soon(FB.open(FIREBASE_CONFIG),20000);}catch(e){gate(h('h1',null,'Vorrat'),h('p',null,why(e)||'Anmeldung abgelehnt.'),h('button',{class:'big',type:'button',onclick:()=>location.reload()},'Neu versuchen'));return;}
+  if(ls.get('vorrat.out')){ls.set('vorrat.out','');welcome('Du bist nicht mehr in diesem Haushalt. Für einen neuen Zugang brauchst du einen neuen Einladungslink.');return;}
   if(was)entered(k);
   let m=null;try{m=await soon(FB.isMember(),10000);}catch(e){if(was)return;}
-  if(m){if(!was)entered(k);return;}
-  if(k){const x=await tryJoin(k);if(x&&!was)welcome(x);return;}
-  if(!was)welcome();
+  if(m){if(!was)entered(k);sweep();return;}
+  if(was)return;
+  if(k){const x=await tryJoin(k);if(x)welcome(x);return;}
+  welcome();
 })();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 </script>
 </body>
