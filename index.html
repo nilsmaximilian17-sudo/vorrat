@@ -48,8 +48,15 @@ h1,.names button{flex:none;margin:0;font-size:36px;line-height:48px;font-weight:
 .names button{color:var(--soft);font-weight:500}.names button[aria-pressed=true]{color:var(--ink);font-weight:700}
 @media (max-width:360px){nav button{font-size:11.5px}h1,.names button{font-size:30px}.row .nm{font-size:20px}}
 header{flex-wrap:wrap}.lb{display:flex;align-items:center;gap:8px;max-width:100%}.lb span{overflow:hidden;text-overflow:ellipsis}.lb svg{flex:none;color:var(--muted)}.names button.lb{color:var(--ink);font-weight:700}
-.find{flex:0 0 calc(100% - 8px);display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;margin:4px 0 2px;border-radius:13px;background:var(--tint);color:var(--muted)}.find:focus-within{box-shadow:0 0 0 2px var(--accent)}.find input{flex:1;min-width:0;height:44px;border:0;background:none;padding:0;outline:0;color:var(--ink);appearance:none;-webkit-appearance:none}.find ::placeholder{color:var(--muted);opacity:1}
+.sr2{flex:0 0 calc(100% - 8px);min-width:0;max-width:calc(100% - 8px);display:flex;gap:10px;margin:4px 0 2px}.sr2[hidden]{display:none}.sr2>button{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:13px;background:var(--tint);color:var(--accent);font-weight:600}
+.find{flex:1 1 0;width:0;min-width:0;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:13px;background:var(--tint);color:var(--muted)}.find:focus-within{box-shadow:0 0 0 2px var(--accent)}.find input{flex:1;width:100%;min-width:0;height:44px;border:0;background:none;padding:0;outline:0;color:var(--ink);appearance:none;-webkit-appearance:none}.find ::placeholder{color:var(--muted);opacity:1}
 .stock .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rz{display:flex;width:100%;align-items:center;gap:14px;min-height:68px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}.rz .pic{width:42px;height:42px;flex:none}.rz b,.zt b,.cl b{display:block;font-weight:600;overflow-wrap:anywhere}.rz small,.zt small,.cl small{display:block;font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.rh{align-items:flex-start;gap:12px}.rh>span{flex:1;min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;padding-top:4px}
+.zt{display:flex;align-items:center;gap:14px;min-height:54px;padding:8px 0;border-bottom:1px solid var(--line)}.zt>div{flex:1;min-width:0}.zt>span{flex:none;color:var(--muted);font-size:16px}.zt>.no{color:var(--warn);font-weight:600}
+.st2{margin:22px 0 0;padding:0;list-style:none;counter-reset:s}.st2 li{counter-increment:s;position:relative;padding:0 0 16px 36px;line-height:1.5}.st2 li::before{content:counter(s);position:absolute;left:0;font-weight:700;color:var(--accent)}
+.cl{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 0;border-bottom:1px solid var(--line)}.cl>div{flex:1;min-width:0}.cl .dt{color:var(--accent)}
+.foot2{font-size:14px;color:var(--soft);margin:16px 0 0}
 .ml{display:flex;border-bottom:1px solid var(--line)}.mlb{flex:1;min-width:0;min-height:60px;display:flex;align-items:baseline;gap:12px;padding:17px 0;text-align:left;font-size:19px;font-weight:500}.mlb span{overflow-wrap:anywhere}.mlb small{font-size:15px;font-weight:400;color:var(--muted);white-space:nowrap}.mlb[aria-current]{color:var(--accent);font-weight:700}
 .rb{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
 .state{color:var(--warn);font-size:15px;margin:0 0 6px}
@@ -76,7 +83,7 @@ header{flex-wrap:wrap}.lb{display:flex;align-items:center;gap:8px;max-width:100%
 .m{font-size:15px;color:var(--muted);overflow-wrap:anywhere;margin-top:-3px}
 </style>
 <main>
-<header><div class="names" id="names"></div><button class="rb" id="scan" type="button" aria-label="Barcode scannen"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 8v8M12 8v8M16 8v8"/></svg></button><button class="rb" id="gear" type="button" aria-label="Einstellungen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button><label class="find" id="find" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg><input id="fi" type="search" placeholder="Suchen" aria-label="In Kühlschrank, TK und Vorrat suchen" autocomplete="off" enterkeyhint="search" maxlength="40"></label></header>
+<header><div class="names" id="names"></div><button class="rb" id="scan" type="button" aria-label="Barcode scannen"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 8v8M12 8v8M16 8v8"/></svg></button><button class="rb" id="gear" type="button" aria-label="Einstellungen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button><div class="sr2" id="find" hidden><label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg><input id="fi" type="search" placeholder="Suchen" aria-label="In Kühlschrank, TK und Vorrat suchen" autocomplete="off" enterkeyhint="search" maxlength="40"></label><button type="button" id="rz"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM2.500 12H5M19 12h2.500M9 6.500c0-1.300 1-1.300 1-2.700M14 6.500c0-1.300 1-1.300 1-2.700"/></svg>Rezepte</button></div><button type="button" class="upd" id="upd" hidden>Neue Version da. Jetzt laden</button></header>
 <p class="state" id="state" role="status" hidden></p>
 <div id="view"><p class="hint">Lädt …</p></div>
 </main>
@@ -99,7 +106,7 @@ nav em{position:absolute;top:4px;left:calc(50% + 10px);width:9px;height:9px;bord
 .sheet h3{font-size:16px;font-weight:600;color:var(--muted);margin:22px 0 8px}.sheet p{margin:0 0 14px;color:var(--muted);font-size:16px}
 .f{margin-bottom:14px;min-width:0}.f>label,.f>span{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-bottom:5px}
 .f input{width:100%;min-width:0;height:48px;padding:0 14px;border:0;border-radius:12px;background:var(--field)}
-.th{display:flex;align-items:center;gap:14px;margin-bottom:8px}.th input{flex:1;min-width:0;height:48px;padding:0;border:0;border-radius:0;background:none;font-size:26px;font-weight:700;letter-spacing:-.025em}
+.th{display:flex;align-items:center;gap:14px;margin-bottom:8px}.sheet .gh,#sheet .gh{font-size:16px;font-weight:500;letter-spacing:0;margin:22px 0 2px}.th textarea{font-family:inherit;color:inherit;flex:1;min-width:0;min-height:48px;padding:7px 0;line-height:34px;resize:none;overflow:hidden;border:0;border-radius:0;background:none;font-size:26px;font-weight:700;letter-spacing:-.025em}
 .fr{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line)}.fr label{color:var(--muted);flex:none}.fr>input{flex:1;min-width:0;height:54px;padding:0;border:0;background:none;text-align:right;outline-offset:-2px}
 .fr ::placeholder,.th ::placeholder{color:var(--soft);opacity:1}
 .sel{margin-left:auto;position:relative;color:var(--ink);font-weight:500}.sel select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;border:0;background:none;height:48px;padding:0 20px 0 8px;text-align-last:right;cursor:pointer}.sel select option{color:#14211c;background:#fff}
@@ -107,7 +114,7 @@ nav em{position:absolute;top:4px;left:calc(50% + 10px);width:9px;height:9px;bord
 .fr input[type=date]{appearance:none;-webkit-appearance:none;font-weight:500;display:flex;justify-content:flex-end;cursor:pointer}.fr input::-webkit-date-and-time-value{text-align:right;margin:0}.fr input::-webkit-datetime-edit{flex:0 0 auto}
 .face{flex:none;border-radius:14px;position:relative}
 .pics2{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px;max-height:232px;overflow:auto;background:var(--field);border-radius:16px;padding:8px;margin-bottom:8px}.pics2 button{display:grid;place-items:center;padding:5px 0;border-radius:10px}.pics2 .pic{width:42px;height:42px}
-.fr input:focus-visible,.th input:focus-visible{outline:0}.fr:has(input:focus-visible){border-color:var(--accent)}
+.fr input:focus-visible,.th textarea:focus-visible{outline:0}.fr:has(input:focus-visible){border-color:var(--accent)}
 .lab{color:var(--muted);line-height:20px}.lab small{display:block;font-size:14px;color:var(--soft)}
 .sw{flex:none;margin-left:auto;width:52px;height:44px;display:grid;align-items:center}.sw i{display:block;width:50px;height:30px;border-radius:15px;background:var(--track);padding:3px;transition:background .18s}.sw i::after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .18s}.sw[aria-checked=true] i{background:var(--accent)}.sw[aria-checked=true] i::after{transform:translateX(20px)}
 :root[data-look=dark] .sw[aria-checked=true] i::after{background:#0c2018}
@@ -129,7 +136,7 @@ body:has(#cb:not([hidden])) #toast{bottom:calc(186px + env(safe-area-inset-botto
 .adder input{flex:1;min-width:0;height:54px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;font-size:22px;padding:0;outline:0}
 .adder .ok{min-height:54px;padding:0 0 0 2px;font-weight:600;color:var(--accent)}
 .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:6px}
-.sg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 10px;border-radius:16px;font-size:16px;font-weight:500;overflow-wrap:anywhere}.sg button:active{background:var(--field)}
+.sg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 10px;border-radius:16px;font-size:16px;font-weight:500;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}.sg .lo{font-size:14px;letter-spacing:-.01em}.sg button:active{background:var(--field)}
 .sg button[aria-pressed=true]{background:var(--tint);color:var(--accent)}.sg .pic{width:52px;height:52px}
 .cam{position:fixed;inset:0;background:#000;z-index:30;color:#fff}.cam video{width:100%;height:100%;object-fit:cover}
 .frame{position:absolute;left:8%;right:8%;top:50%;height:150px;margin-top:-75px;border:3px solid #fff;border-radius:20px;box-shadow:0 0 0 2000px rgb(0 0 0/.45);pointer-events:none}
@@ -143,6 +150,7 @@ body:has(#cb:not([hidden])) #toast{bottom:calc(186px + env(safe-area-inset-botto
 .gate .pics{display:flex;justify-content:center;gap:8px;margin-bottom:4px}.gate .pic{width:74px;height:74px}.gate p{margin:0 0 8px;color:var(--muted)}
 .gate input:not([hidden]){height:54px;border:0;border-radius:14px;background:var(--field);padding:0 16px;text-align:center}.gate .gm{min-height:24px;margin:0;color:var(--warn)}.gl{min-height:46px;color:var(--accent);font-weight:600}
 .mb,.ak{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 0;border-bottom:1px solid var(--line)}.mb>div,.ak>div{flex:1;min-width:0}.mb b,.ak b{display:block;font-weight:600;overflow-wrap:anywhere}.mb small,.ak small{display:block;font-size:15px;color:var(--muted)}.mb button{min-height:44px;padding:0 4px;color:var(--warn);font-weight:600}.ak{align-items:flex-start}.ak time{font-size:15px;color:var(--muted);line-height:1.6}
+.upd{flex:0 0 calc(100% - 8px);min-height:46px;margin:6px 0 2px;border-radius:13px;background:var(--accent);color:var(--surface);font-weight:600}.upd[hidden]{display:none}.rs{font-weight:400;color:var(--muted);margin-right:14px}
 .foot2{font-size:14px;color:var(--soft)!important;margin:16px 0 0!important}.foot2 a{color:inherit}
 </style>
 <div class="gate" id="gate" hidden></div>
@@ -152,7 +160,7 @@ body:has(#cb:not([hidden])) #toast{bottom:calc(186px + env(safe-area-inset-botto
 <input type="file" id="photo" accept="image/*" capture="environment" hidden aria-label="Foto vom Barcode">
 <div id="toast" role="status" hidden></div>
 <script src="config.js"></script>
-<script src="fire.js?v=4"></script>
+<script src="fire.js?v=6"></script>
 <script>
 /* ---------- Zeichnungen: ein Baukasten in einem Stil, 32er-Raster, alles steht auf y=27.5 ---------- */
 const _f=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',_l=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(w||1.8)+'" stroke-linecap="round" stroke-linejoin="round"/>',_c=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
@@ -339,8 +347,8 @@ dose #d8452f #fbd0c0|vorrat|p|365|Dosentomaten,passierte tomaten,gehackte tomate
 glas #4f7a3c #8fb35a #e6efd0|vorrat|p|365|Gewürzgurken,essiggurken,oliven,olive,kapern,cornichons,antipasti,silberzwiebeln,getrocknete tomaten,peperoni glas,senfgurken,spreewaldhof,spreeling
 flasche #d9bd3c #5a7a2e #f6efc8|gewuerz|p|365|Öl,olivenöl,rapsöl,essig,balsamico,sonnenblumenöl,kokosöl,sesamöl,rapsöl,bratöl
 glas #94a3a8 #dfe6e8 #4f86a8|gewuerz|p|365|Salz
-flasche #cf3b2f #f3ede4 #f6d9cc|sosse|p|180|Ketchup,meerrettich,senf,mayo,mayonnaise,soße,sauce,pesto,tabasco,sriracha,remoulade,dressing,sojasauce,maggi,worcestersauce,aioli,barbecuesauce,currysauce,hollandaise,ajvar,salsa,dip,suce,chilisoße,tomatensoße,bratensoße,currypaste,curry-paste,tahini,relish
-glas #a5642a #eda52e #fbe3ae|aufstrich|p|365|Honig,marmelade,konfitüre,nutella,nussnougatcreme,erdnussbutter,ahornsirup,agavendicksaft,apfelmus,apfelmark,gelee,nusscreme,schokocreme,aufstrich süß,pflaumenmus,schmalz,griebenschmalz,erdnusscreme
+flasche #cf3b2f #f3ede4 #f6d9cc|sosse|p|180|Ketchup,meerrettich,senf,mayo,mayonnaise,soße,sauce,pesto,tabasco,sriracha,remoulade,dressing,sojasauce,maggi,worcestersauce,aioli,barbecuesauce,currysauce,hollandaise,ajvar,salsa,dip,suce,chilisoße,tomatensoße,bratensoße,tahini,relish
+glas #a5642a #eda52e #fbe3ae|aufstrich|p|365|Honig,marmelade,konfitüre,nutella,nussnougatcreme,erdnussbutter,ahornsirup,agavendicksaft,apfelmus,apfelmark,gelee,nusscreme,schokocreme,aufstrich süß,pflaumenmus,erdnusscreme
 becher #b98a4a #ecd9b4 #c9693f|aufstrich|f|5|Hummus,aufstrich,obazda,antipasticreme,streichcreme,brotaufstrich
 nuss|suess|p|180|Nüsse,nuss,mandeln,cashew,studentenfutter,rosinen,walnüsse,haselnüsse,erdnüsse,pistazien,sonnenblumenkerne,kürbiskerne,kerne,trockenobst,macadamia,kokosnuss
 schoko|suess|p|180|Schokolade,schoko,riegel,proteinriegel,milka,ritter sport,lindt,merci,ferrero,twix,snickers,mars,kitkat,duplo,hanuta,kinder riegel,überraschungsei,toblerone,praline,kuvertüre,bounty,corny,kinder bueno,streusel
@@ -408,7 +416,9 @@ salat|veg|g|180|Rahmspinat,blattspinat tk
 dose #7dbb5a #e3f3cf|veg|p|365|Erbsen,erbse
 becher #7dbb5a #eef6e0 #5fa64f|sosse|f|5|Tzatziki,guacamole,kräuterdip,knoblauchdip
 schale #f0dfae #7f93a8|fertig|f|5|Kartoffelsalat,krautsalat,fleischsalat,nudelsalat,eiersalat,fertiggericht,mikrowellengericht
-flasche #8fc7e6 #3b82b5 #e6f4fb|getraenke|f|21|Ingwershot,shot`.split('\n').map(l=>{const [e,c,p,d,k]=l.split('|'),w=k.split(',');return {e,cat:c,place:{f:'fridge',g:'freezer',p:'pantry',n:'none'}[p],days:+d,name:w[0],keys:w.map(x=>x.toLowerCase())};});
+flasche #8fc7e6 #3b82b5 #e6f4fb|getraenke|f|21|Ingwershot,shot
+glas #a5642a #eda52e #fbe3ae|aufstrich|f|42|Griebenschmalz,schmalz
+glas #a5642a #c0522f #fbe3ae|sosse|p|365|Currypaste,curry-paste`.split('\n').map(l=>{const [e,c,p,d,k]=l.split('|'),w=k.split(',');return {e,cat:c,place:{f:'fridge',g:'freezer',p:'pantry',n:'none'}[p],days:+d,name:w[0],keys:w.map(x=>x.toLowerCase())};});
 const KEYS=RULES.flatMap(r=>r.keys.map(k=>({k,r})));
 /* Deutsch: das Ende eines zusammengesetzten Worts entscheidet (Apfel|saft), bei gleichem Ende das längere Stichwort (Butter|milch) */
 /* „TK Himbeeren“: Bild bleibt, Ort und Gruppe sind tiefgekühlt */
@@ -494,8 +504,19 @@ function make(name,x){const nm=cap(name);return {id:uid('i'),name:nm,cat:info(nm
 /* Mengen: „2 Milch, Brot, 500 g Hack“ */
 const UNIT='kg|g|liter|l|ml|cl|stück|stk|packungen|packung|pck|pack|dosen|dose|flaschen|flasche|becher|bund|kisten|kiste|gläser|glas|beutel|tüten|tüte|netz|x';
 const RA=new RegExp('^(\\d+(?:[.,]\\d+)?)\\s*(?:('+UNIT+')\\.?(?=\\s))?\\s+(.+)$','i'),RB=new RegExp('^(.+?)\\s+(\\d+(?:[.,]\\d+)?)\\s*('+UNIT+')\\.?$','i');
-function parseLine(t){return t.split(/,(?!\d)|;|\n/).map(s=>s.trim()).filter(Boolean).map(s=>{const q=(n,u)=>!u||/^x$/i.test(u)?n:n+' '+u;let m=s.match(RA);if(m)return {name:m[3],qty:q(m[1],m[2])};m=s.match(RB);return m?{name:m[1],qty:q(m[2],m[3])}:{name:s,qty:''};});}
-function addQty(a,b){const p=s=>{const m=String(s||'1').trim().match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);return m&&{n:parseFloat(m[1].replace(',','.')),u:m[2]};},x=p(a),y=p(b);if(x&&y&&x.u.toLowerCase()===y.u.toLowerCase())return (String(Math.round((x.n+y.n)*100)/100).replace('.',',')+' '+x.u).trim();return [a,b].filter(Boolean).join(' + ').slice(0,60);}
+function parseLine(t){return t.split(/,(?!\d)|;|\n/).map(s=>s.trim()).filter(Boolean).map(s=>{const q=(n,u)=>!u||/^x$/i.test(u)?n:n+' '+u;let m=s.match(/^(\d{1,2})\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|liter|l|ml|cl)\s+(.+)$/i);if(m)return {name:m[4],qty:m[1]+' x '+m[2]+' '+m[3]};m=s.match(RA);if(m)return {name:m[3],qty:q(m[1],m[2])};m=s.match(RB);return m?{name:m[1],qty:q(m[2],m[3])}:{name:s,qty:''};});}
+/* Anzahl und Packungsgröße stehen zusammen in qty: „3 x 400 g“, „3 Dosen“, „3“ oder „400 g“. Eine nackte Zahl über 24 ist eine Grammzahl. */
+const EINZ={dosen:'Dose',flaschen:'Flasche',packungen:'Packung',gläser:'Glas',tüten:'Tüte',kisten:'Kiste',netze:'Netz'},MEHR={dose:'Dosen',flasche:'Flaschen',packung:'Packungen',glas:'Gläser',tüte:'Tüten',kiste:'Kisten',netz:'Netze'};
+const WORT=/^(stück|stk|packung(?:en)?|pck|pack|dosen?|flaschen?|becher|gläser|glas|beutel|tüten?|bund|kisten?|netze?)\.?$/i;
+function split(q){
+  const s=qfix(q).replace(/×/g,'x');let m=s.match(/^(\d{1,3})\s*x\s*(\S.*)$/i);if(m)return {n:+m[1],size:m[2]};
+  m=s.match(/^(\d{1,3})\s*(x|\D*)$/i);if(!m)return {n:1,size:s};
+  const u=m[2].trim();if(WORT.test(u))return {n:+m[1],size:EINZ[u.toLowerCase()]||u};
+  return (!u&&+m[1]<=24)||/^x$/i.test(u)?{n:+m[1],size:''}:{n:1,size:s};
+}
+const join=(n,size)=>{size=String(size||'').trim();const w=WORT.test(size);return n===0?'0':!size?(n>24?n+' Stück':n>1?String(n):''):w?n+' '+(n>1?MEHR[size.toLowerCase()]||size:size):n>1?n+' x '+size:size;};
+const showQty=q=>{const v=split(q);return join(v.n,v.size).replace(' x ',' × ');};
+function addQty(a,b){const x=split(a),y=split(b),nx=num(x.size),ny=num(y.size);if(x.size.toLowerCase()===y.size.toLowerCase()&&(x.n+y.n>2||!nx))return join(x.n+y.n,x.size);if(x.n===1&&y.n===1&&nx&&ny&&nx.u&&nx.u.toLowerCase()===ny.u.toLowerCase())return (String(Math.round((nx.n+ny.n)*100)/100).replace('.',',')+' '+nx.u).trim();return [join(x.n,x.size),join(y.n,y.size)].filter(Boolean).join(' + ').slice(0,60);}
 /* Liefert, was passiert ist, damit die aufrufende Stelle es sagen kann */
 function add(name,x={}){
   name=name.trim();if(!name)return '';
@@ -504,17 +525,20 @@ function add(name,x={}){
     const d=items.find(i=>here(i)&&same(i.name,name));
     if(d&&d.cart!==true&&x.cart){patch(d,{cart:true,...(x.qty?{qty:x.qty}:{})});return d.name+' liegt im Wagen';}
     if(d&&d.cart){patch(d,{cart:!!x.cart,...(x.qty?{qty:x.qty}:{})});return d.name+(x.cart?' liegt im Wagen':' steht wieder auf der Liste');}
-    if(d){const qty=addQty(d.qty,x.qty||'');patch(d,{qty});return d.name+': jetzt '+qty;}
+    if(d){const qty=addQty(d.qty,x.qty||'');patch(d,{qty});return d.name+': jetzt '+showQty(qty);}
     const it=make(name,{...x,status:'list'});put(it);return it.name+(x.cart?' liegt im Wagen':' steht auf der Liste');
   }
   const it=make(name,{...x,listId:null});Object.assign(it,stock(it,tab));put(it);return it.name+' liegt im '+PLACE[tab];
 }
 const isStaple=n=>!!(places[pkey(n)]||{}).staple,have=n=>items.filter(i=>i.status!=='list'&&same(i.name,n)).length,listed=n=>items.some(i=>i.status==='list'&&same(i.name,n));
 function restock(name,listId){const l=lists.find(x=>x.id===listId)||curList();if(!l)return null;const n=make(name,{listId:l.id});put(n);return {n,l};}
-function takeOut(it,staple=isStaple(it.name)){
-  const want=it.status!=='list'&&staple,on=want&&items.find(i=>i.status==='list'&&same(i.name,it.name));del(it);
-  const w=want&&!on?restock(it.name,it.listId):null,l=on&&lists.find(x=>x.id===listOf(on));
-  toast(it.name+(it.status==='list'?' ist gestrichen.':w?' ist verbraucht und steht jetzt auf '+w.l.name+'.':on?' ist verbraucht und steht schon auf '+(l?l.name:'der Liste')+'.':' ist verbraucht.'),'Rückgängig',()=>{put(it);if(w)del(w.n);});
+let onUse=()=>{};
+function takeOut(it,staple=isStaple(it.name),all=false){
+  const c=split(it.qty),v=it.status!=='list'&&c.n>1&&!all,was={qty:it.qty},left=c.n-1;
+  const want=it.status!=='list'&&staple,on=want&&items.find(i=>i.status==='list'&&same(i.name,it.name));
+  if(v){patch(it,{qty:join(left,c.size)});onUse(it);}else del(it);
+  const w=want&&!on?restock(it.name,it.listId):null,l=on&&lists.find(x=>x.id===listOf(on)),done=v?' verbraucht, noch '+left+' da':' ist verbraucht';
+  toast((v?'1 ':'')+it.name+(it.status==='list'?' ist gestrichen.':w?done+(v?'. Steht jetzt auf ':' und steht jetzt auf ')+w.l.name+'.':on?done+(v?'. Steht schon auf ':' und steht schon auf ')+(l?l.name:'der Liste')+'.':done+'.'),'Rückgängig',()=>{if(v)patch(it,was);else put(it);if(w)del(w.n);});
 }
 
 /* ---------- Meldung, Blatt, Felder ---------- */
@@ -533,22 +557,24 @@ const line=(id,l,...k)=>h('div',{class:'fr'},h('label',{for:id},l),k);
 const text=(id,v,ph)=>h('input',{id,value:v||'',placeholder:ph,maxlength:60});
 function form(o){
   const s={cat:o.cat,place:o.place,touched:!!o.fixed,changed:false};
-  const g=pick(s.place,k=>{s.place=k;s.touched=s.changed=true;if(s.onplace)s.onplace(k);},'f-place'),name=h('input',{id:'f-name',value:o.name||'',placeholder:'Produktname',maxlength:60,'aria-label':'Name'});
+  const g=pick(s.place,k=>{s.place=k;s.touched=s.changed=true;if(s.onplace)s.onplace(k);},'f-place'),name=h('textarea',{id:'f-name',rows:1,placeholder:'Produktname',maxlength:60,'aria-label':'Name',enterkeyhint:'done'}),fit=()=>{name.style.height='auto';name.style.height=name.scrollHeight+'px';};name.value=o.name||'';name.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();name.blur();}});s.fit=fit;requestAnimationFrame(fit);
   s.setPlace=k=>{s.place=k;g.set(k);};
   const face=h('button',{class:'face',type:'button','aria-label':'Anderes Bild wählen','aria-expanded':'false',onclick:()=>{const o=s.pics.hidden;s.pics.hidden=!o;face.setAttribute('aria-expanded',String(o));if(o&&!s.pics.firstChild){const seen=new Set();s.pics.append(...RULES.filter(r=>!seen.has(r.e)&&seen.add(r.e)).map(r=>h('button',{type:'button','aria-label':r.name,onclick:()=>{s.pic=r.name;s.changed=true;s.pics.hidden=true;face.setAttribute('aria-expanded','false');s.onpic();face.focus();}},pic(r.e))));}}},pic(info(o.name||'',s.cat).pic));
   const cs=pick(s.cat,k=>{s.cat=k;s.own=s.changed=true;s.onpic();},'f-cat',CATN);s.setCat=k=>{s.cat=k;cs.set(k);};
   s.pics=h('div',{class:'pics2',hidden:true});s.head=[h('div',{class:'th'},face,name),s.pics];
   s.setName=v=>{const i=info(v);if(!s.own)s.setCat(i.cat);if(!s.touched)s.setPlace(i.place);s.onpic();};
-  s.onpic=()=>{const r=detect(name.value);face.replaceChildren(pic(s.pic?PICS[s.pic]:s.own?(r&&r.cat===s.cat?r.e:CATDEF[s.cat][0]):info(name.value,s.cat).pic));};
+  s.onpic=()=>{fit();const r=detect(name.value);face.replaceChildren(pic(s.pic?PICS[s.pic]:s.own?(r&&r.cat===s.cat?r.e:CATDEF[s.cat][0]):info(name.value,s.cat).pic));};
   name.addEventListener('input',e=>{s.typed=true;s.setName(e.target.value);});
-  const q=text('f-qty',qfix(o.qty),o.stored?'1':'z. B. 500 g'),step=k=>{const v=num(q.value)||(q.value.trim()?null:{n:1,u:''});if(!v)return;const g=/^(g|ml)$/i.test(v.u)?(v.n>500||(v.n===500&&k>0)?100:50):/^(kg|l|liter)$/i.test(v.u)?.5:1;q.value=(String(Math.max(0,Math.round((v.n+k*g)*100)/100)).replace('.',',')+' '+v.u).trim();};
-  const row={qty:line('f-qty','Menge',q,o.stored?h('span',{class:'pm'},h('button',{type:'button','aria-label':'Weniger',onclick:()=>step(-1)},'−'),h('button',{type:'button','aria-label':'Mehr',onclick:()=>step(1)},'+')):null),
+  const v0=split(o.qty),q=text('f-qty',v0.size,'z. B. 500 g'),c=h('input',{id:'f-n',inputmode:'numeric',maxlength:3,value:String(v0.n)}),count=()=>{const t=c.value.trim();return /^\d+$/.test(t)?+t:1;},step=k=>{c.value=String(Math.max(o.stored?0:1,Math.min(999,count()+k)));};
+  c.addEventListener('focus',()=>c.select());s.size=()=>q.value.trim();s.setQty=t=>{const v=split(t);q.value=v.size;if(count()===1)c.value=String(v.n);};
+  const row={n:line('f-n','Anzahl',c,h('span',{class:'pm'},h('button',{type:'button','aria-label':'Weniger',onclick:()=>step(-1)},'−'),h('button',{type:'button','aria-label':'Mehr',onclick:()=>step(1)},'+'))),
+    qty:line('f-qty','Packungsgröße',q),
     note:line('f-note','Notiz',text('f-note',o.note,'keine')),place:line('f-place',o.stored?'Liegt in':'Kommt in',g),cat:line('f-cat','Kategorie',cs),
     staple:h('div',{class:'fr'},h('span',{class:'lab'},'Grundvorrat',h('small',null,'Verbraucht? Dann kommt es auf die Liste')),sw(isStaple(o.name||''),v=>{s.staple=v;},'Grundvorrat'))};
   const more=h('div',{hidden:true},row.note,row.cat,o.stored||o.scan?null:row.place,row.staple),tog=h('button',{class:'more',type:'button','aria-expanded':'false',onclick:()=>{more.hidden=!more.hidden;tog.setAttribute('aria-expanded',String(!more.hidden));tog.firstChild.textContent=more.hidden?'Mehr':'Weniger';}},h('span',null,'Mehr'));
-  s.el=[row.qty,o.stored||o.scan?row.place:null,tog,more];
+  s.el=[row.n,row.qty,o.stored||o.scan?row.place:null,tog,more];
   s.teach=()=>({cat:s.cat,...(s.own?{own:true,v:2}:{}),...(s.pic?{pic:s.pic}:{}),...(s.staple!==undefined?{staple:s.staple}:{})});
-  s.read=()=>({name:cap($('f-name').value),qty:$('f-qty').value.trim(),note:$('f-note').value.trim(),cat:s.cat});
+  s.read=()=>({name:cap($('f-name').value.replace(/\s+/g,' ')),qty:(t=>{const v=split(t),n=count();return v.n>1?join(n*v.n,v.size):join(n,v.size);})(s.size()),note:$('f-note').value.trim(),cat:s.cat});
   return s;
 }
 function edit(it,n=1){
@@ -558,9 +584,8 @@ function edit(it,n=1){
     const inp=h('input',{type:'date',id:'f-date',value:it.expires});let own=false;inp.addEventListener('input',()=>own=true);date=line('f-date','Haltbar bis',inp);
     f.onplace=k=>{if(!own&&k!=='none')inp.value=k===it.status?it.expires:addDays(today(),keep(it,k));};
   }
-  sheet(f.head,n>1?h('p',{class:'x1'},'1 von '+n+', läuft zuerst ab'):null,date,f.el,h('div',{class:'acts'},btn(stored?'Verbraucht':'Löschen','d',()=>{const t=f.staple;if(t!==undefined)learn(it.name,f.teach());close();takeOut(it,t);}),btn('Speichern','p',()=>{
+  sheet(f.head,n>1?h('p',{class:'x1'},n+' Einträge. Dieser läuft zuerst ab.'):null,date,f.el,h('div',{class:'acts'},btn(stored?'Verbraucht':'Löschen','d',()=>{const t=f.staple;if(t!==undefined)learn(it.name,f.teach());close();takeOut(it,t);}),btn('Speichern','p',()=>{
     const v=f.read();if(!v.name){$('f-name').focus();return;}
-    if(stored&&v.qty==='1')v.qty='';
     const p={...v,sample:false,place:null},l=f.teach();let teach=f.changed||f.staple!==undefined;
     if(!stored)l.place=f.place;
     else{
@@ -574,8 +599,8 @@ function edit(it,n=1){
       if(f.place!=='none')p.status=f.place;
     }
     if(teach)learn(v.name,l);
-    close();const q=num(v.qty);
-    if(stored&&(f.place==='none'||(q&&q.n===0))){takeOut(it,f.staple);return;}
+    close();const none=v.qty==='0';
+    if(stored&&(f.place==='none'||none)){takeOut(it,f.staple,true);return;}
     patch(it,p);
   })));
 }
@@ -606,10 +631,10 @@ function settings(){
     line('s-warn','Warnung',pick(String(warn),k=>{warn=+k;ls.set('vorrat.warn',k);render();},'s-warn',{0:'Keine',1:'1 Tag vorher',2:'2 Tage vorher',3:'3 Tage vorher',5:'5 Tage vorher'})),
     line('s-gr','Kategorien',pick(groupsOn?'1':'0',k=>{groupsOn=k==='1';ls.set('vorrat.groups',k);render();},'s-gr',{1:'Anzeigen',0:'Ausblenden'})),
     h('div',{class:'fr'},h('label',null,'Geräte'),h('span',{class:'val'},navigator.onLine===false?'Offline':'Synchron')),
-    go('Grundvorrat',staples,'go'),go('Familie einladen',invite,'go'),chef()?go('Mitglieder',members,'go'):null,go('Aktivitäten',activity,'go'),go('Dein Name',myName,'go'),
+    go('Grundvorrat',staples,'go'),go('Familie einladen',invite,'go'),chef()?go('Mitglieder',members,'go'):null,go('Aktivitäten',activity,'go'),go('Dein Name',myName,'go'),oddities().length?go('Aufräumen',cleanup,'go'):null,
     ex.length?go('Beispiele entfernen',()=>{ex.forEach(del);close();toast('Beispiele entfernt.','Rückgängig',()=>ex.forEach(put));},'mu'):null,
-    go('Sicherung speichern',backup,'mu'),go('Zugriffsschutz prüfen',()=>{close();toast('Wird geprüft …');probe();},'mu'),
-    h('p',{class:'foot2'},'Produktdaten: ',h('a',{href:'https://world.openfoodfacts.org',target:'_blank',rel:'noopener'},'Open Food Facts'),' (ODbL)'));
+    go('Sicherung speichern',backup,'mu'),chef()?go('Wiederherstellen',restore,'mu'):null,go('Zugriffsschutz prüfen',()=>{close();toast('Wird geprüft …');probe();},'mu'),
+    h('p',{class:'foot2'},'Produktdaten: ',h('a',{href:'https://world.openfoodfacts.org',target:'_blank',rel:'noopener'},'Open Food Facts'),' (ODbL) · Version '+BUILD));
 }
 function finish(){
   const c=items.filter(i=>here(i)&&i.cart),to={};
@@ -651,7 +676,7 @@ function tip(k){if(!tips[k]){tips[k]='1';ls.set('vorrat.t.'+k,'1');}}
 /* ---------- Anzeige ---------- */
 const svg=(p,w,z)=>{const t=document.createElement('template');t.innerHTML='<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" aria-hidden="true"><path d="'+p+'"/></svg>';return t.content.firstChild;};
 const qfix=q=>String(q||'').replace(/\s*(unknown|pcs)\b/gi,'').trim();
-const sub=it=>[qfix(it.qty),it.note,it.sample&&'Beispiel'].filter(Boolean).join(' · ');
+const sub=it=>[showQty(it.qty),it.note,it.sample&&'Beispiel'].filter(Boolean).join(' · ');
 const hint=t=>h('p',{class:'hint'},t);
 function listRow(it){
   const main=h('button',{class:'main',type:'button','aria-label':it.name+(it.cart?' zurück auf die Liste':' in den Wagen')},pic(inf(it).pic),h('span',{class:'nm'},it.name));
@@ -670,10 +695,10 @@ function viewList(){
     cart.length?h('section',{class:'cart'},h('h2',null,'Im Wagen'),cart.map(listRow)):null];
 }
 /* Gleiches zusammenfassen: eine Zeile je Produkt, gezeigt wird das Stück, das zuerst abläuft */
-function bundle(k){const m=new Map();for(const i of items.filter(i=>i.status===k&&i.expires).sort((a,b)=>a.expires.localeCompare(b.expires))){const n=i.name.trim().toLowerCase();if(m.has(n))m.get(n).n++;else m.set(n,{it:i,n:1});}return [...m.values()];}
+function bundle(k){const m=new Map();for(const i of items.filter(i=>i.status===k&&i.expires).sort((a,b)=>a.expires.localeCompare(b.expires))){const n=i.name.trim().toLowerCase(),k=split(i.qty).n;if(m.has(n)){const x=m.get(n);x.n++;x.sum+=k;}else m.set(n,{it:i,n:1,sum:k});}return [...m.values()];}
 const soonish=n=>warn>0&&n<=warn,level=n=>!warn?'':n<0?'bad':n<=warn?'warn':'',when=n=>n<-60?Math.round(-n/30)+' Monate drüber':n<-1?-n+' Tage drüber':n===-1?'1 Tag drüber':n===0?'heute':n===1?'morgen':n>60?Math.round(n/30)+' Monate':n+' Tage';
-function stockRow({it,n}){
-  const d=diff(it.expires),tot=Math.max(1,span(it.boughtAt||today(),it.expires)),c=level(d),s=[n>1&&n+' ×',sub(it)].filter(Boolean).join(' · ');
+function stockRow({it,n,sum}){
+  const d=diff(it.expires),tot=Math.max(1,span(it.boughtAt||today(),it.expires)),c=level(d),z=split(it.qty),s=[!z.size&&sum>1?sum+' Stück':showQty(join(sum,z.size)),it.note,it.sample&&'Beispiel'].filter(Boolean).join(' · ');
   const front=h('button',{class:'front',type:'button','aria-label':it.name+', '+leftText(d)+', bearbeiten'},pic(inf(it).pic),h('div',{class:'st'},h('div',null,h('span',{class:'nm'},it.name),h('span',{class:'d '+c},when(d))),s?h('div',{class:'m'},s):null,h('div',{class:'bar'},h('i',{class:c,style:'width:'+Math.max(3,Math.min(100,d/tot*100))+'%'}))));
   const row=h('div',{class:'row','data-k':it.id},front,h('button',{class:'sr',type:'button',onclick:()=>takeOut(it)},it.name+' verbraucht'));
   gestures(row,front,{word:'Verbraucht',tap:()=>edit(it,n),hold:()=>edit(it,n),swipe:()=>takeOut(it)});return row;
@@ -716,7 +741,7 @@ function suggest(){
   const pool=[...Object.values(places).filter(p=>p.name).sort((a,b)=>(b.count||0)-(a.count||0)).map(p=>p.name),...['Milch','Eier','Brot','Butter','Käse','Tomaten','Bananen','Äpfel','Nudeln','Joghurt','Kaffee','Wasser'],...RULES.map(r=>r.name),...(q?RULES.flatMap(r=>r.keys.filter(k=>k.length>3&&!r.name.toLowerCase().startsWith(k.slice(0,-1))).map(cap)):[])];
   for(const n of pool){const k=n.toLowerCase();if(seen.has(k)||(q&&!k.includes(q)))continue;seen.add(k);out.push(n);}
   if(q)out.sort((a,b)=>b.toLowerCase().startsWith(q)-a.toLowerCase().startsWith(q));
-  const card=n=>h('button',{type:'button','aria-pressed':String(tab==='list'&&items.some(i=>here(i)&&!i.cart&&same(i.name,n))),onclick:()=>{const p=$('ai').value.split(/,(?!\d)/),last=parseLine(p.pop()||'')[0],lead=q&&(p.length||0)?p.join(','):'';for(const x of parseLine(lead))add(x.name,{qty:x.qty});did=add(n,{qty:q&&last?last.qty:''});if(q)$('ai').value='';suggest();}},pic(info(n).pic),n),grid=a=>h('div',{class:'sg'},a.map(card));
+  const card=n=>h('button',{type:'button','aria-pressed':String(tab==='list'&&items.some(i=>here(i)&&!i.cart&&same(i.name,n))),onclick:()=>{const p=$('ai').value.split(/,(?!\d)/),last=parseLine(p.pop()||'')[0],lead=q&&(p.length||0)?p.join(','):'';for(const x of parseLine(lead))add(x.name,{qty:x.qty});did=add(n,{qty:q&&last?last.qty:''});if(q)$('ai').value='';suggest();}},pic(info(n).pic),n.split(/[ -]/).some(w=>w.length>11)?h('span',{class:'lo'},n):n),grid=a=>h('div',{class:'sg'},a.map(card));
   if(q)$('sg').replaceChildren(grid(out.slice(0,12)));
   else{const top=out.slice(0,12),rest=out.slice(12);$('sg').replaceChildren(h('h2',{class:'gh'},'Oft gekauft'),grid(top),...CAT.map(c=>{const a=rest.filter(n=>info(n).cat===c);return a.length?h('section',null,h('h2',{class:'gh'},CATN[c]),grid(a)):null;}).filter(Boolean));}
 }
@@ -725,6 +750,148 @@ $('fi').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur();});
 $('ai').addEventListener('input',()=>{did='';suggest();});
 $('af').addEventListener('submit',e=>{e.preventDefault();const p=parseLine($('ai').value);if(!p.length){closeAdder();return;}const r=p.map(x=>add(x.name,{qty:x.qty}));did=r.length>1?r.length+' Artikel aufgenommen':r[0];$('ai').value='';suggest();});
 $('ax').addEventListener('click',()=>{for(const x of parseLine($('ai').value))add(x.name,{qty:x.qty});closeAdder();});
+
+/* ---------- Rezepte: fest eingebaut, gehen auch ohne Netz ---------- */
+/* Schlüssel: [Anzeigename, erlaubte Kategorien ('' = alle), passt, passt nicht] */
+const ZUTAT={
+nudeln:['Nudeln','vorrat','nudel|spaghetti|penne|pasta|fusilli|tagliatelle|makkaroni|rigatoni|farfalle|linguine','glasnudel|lasagne|suppe'],lasagne:['Lasagneplatten','vorrat','lasagne'],spaetzle:['Spätzle','','spätzle'],
+reis:['Reis','vorrat','(^|[ -])reis|basmati|jasminreis|langkornreis|wildreis','milchreis'],risotto:['Risottoreis','vorrat','risotto|arborio'],milchreis:['Milchreis','vorrat','milchreis'],
+kartoffeln:['Kartoffeln','veg','kartoffel','süßkartoffel'],zwiebel:['Zwiebeln','veg','zwiebel|schalotte','frühling|lauchzw'],knoblauch:['Knoblauch','veg','knoblauch'],karotten:['Karotten','veg','karotte|möhre'],paprika:['Paprika','veg','paprika'],tomaten:['Tomaten','veg','tomate'],gurke:['Gurke','veg','gurke'],brokkoli:['Brokkoli','veg','brokkoli|broccoli'],pilze:['Pilze','veg','pilz|champignon|pfifferling'],spinat:['Spinat','veg','spinat'],erbsen:['Erbsen','veg,vorrat','erbse','kicher'],salat:['Salat','veg','salat|rucola|eisberg|romana'],lauch:['Lauch','veg','lauch|porree','zwiebel|schnitt|knob|bär'],gemuese:['Gemüse nach Wahl','veg','gemüse|brokkoli|karotte|möhre|paprika|zucchini|erbse|bohne|blumenkohl|lauch|pilz|champignon','schnittlauch|knoblauch'],
+banane:['Bananen','veg','banane'],apfel:['Äpfel','veg','(^|[ -])(apfel|äpfel)'],beeren:['Beeren','veg','beere'],zitrone:['Zitrone','veg','zitrone|limette'],ananas:['Ananas','','ananas','saft'],dill:['Dill','veg','dill'],basilikum:['Basilikum','veg','basilikum'],schnittlauch:['Schnittlauch','veg','schnittlauch'],
+passata:['Passierte Tomaten','','passiert|passata|gehackte tomaten|dosentomaten|stückige tomaten|tomatensoße|tomatensauce'],tomatenmark:['Tomatenmark','','tomatenmark'],
+ei:['Eier','milch','(^|[ -])eier|(^| )ei($| )|[a-zäöü]eier','eierli'],milch:['Milch','milch','milch','buttermilch|reismilch|trink'],butter:['Butter','milch','butter|margarine','milch|schmalz'],sahne:['Sahne','milch','sahne|cremefine','saure|joghurt'],schmand:['Schmand','milch','schmand|saure sahne|sauerrahm|cr[eè]me fra'],quark:['Quark','milch','quark'],joghurt:['Joghurt','milch','joghurt|jogurt|skyr','trink'],
+kaese:['Käse','kaese','.','mozzarella$|mozzarella |feta|hirten|frischkäse|philadelphia|ricotta|mascarpone|hütten|brie|camembert|halloumi|schmelz'],mozzarella:['Mozzarella','kaese','mozzarella'],feta:['Feta','kaese','feta|hirtenkäse'],frischkaese:['Frischkäse','kaese','frischkäse|philadelphia'],schmelzkaese:['Schmelzkäse','kaese','schmelz'],parmesan:['Parmesan','kaese','parmesan|grana|pecorino'],
+hack:['Hackfleisch','fleisch','hack|mett'],haehnchen:['Hähnchen','fleisch','hähnch|hänch|huhn|hühn|pute|chicken','nugget|wings'],lachs:['Lachs','fleisch','lachs','räucher|schinken|seelachs'],raeucherlachs:['Räucherlachs','','räucherlachs|lachs geräuchert'],thunfisch:['Thunfisch','','thunfisch'],fischstaebchen:['Fischstäbchen','','fischstäb'],
+speck:['Speck oder Schinkenwürfel','wurst','schinkenwürfel|speck|bacon'],schinken:['Schinken','wurst','schinken','würfel'],salami:['Salami','wurst','salami'],wurst:['Würstchen oder Fleischwurst','wurst','fleischwurst|rindswurst|bratwurst|bockwurst|wiener|frankfurter|krakauer|würst|lyoner','leberwurst|teewurst'],
+brot:['Brot','brot','brot|toast','knäcke|fladen'],broetchen:['Brötchen','brot','brötchen|semmel|burger','franz|knödel|brösel'],wraps:['Wraps','brot','wrap|tortilla'],maultaschen:['Maultaschen','','maultasche'],gnocchi:['Gnocchi','','gnocchi'],tortellini:['Tortellini','','tortellini|ravioli|tortelloni'],schupfnudeln:['Schupfnudeln','','schupfnudel'],pizzateig:['Pizzateig','','pizzateig'],pommes:['Pommes','','pommes'],
+kokosmilch:['Kokosmilch','','kokosmilch'],currypaste:['Currypaste','','curry.?paste'],linsen:['Linsen','vorrat','linse'],kidney:['Kidneybohnen','','kidney'],kichererbsen:['Kichererbsen','','kichererbse'],mais:['Mais','vorrat,veg','mais'],sauerkraut:['Sauerkraut','','sauerkraut'],bruehe:['Brühe','','brühe|bouillon'],gurken:['Gewürzgurken','vorrat','gurke|cornichon'],
+sojasauce:['Sojasoße','','soja.?so(ß|ss)e|soja.?sauce'],senf:['Senf','sosse','senf','feige'],ketchup:['Ketchup','sosse','ketchup'],pesto:['Pesto','','pesto'],mayo:['Mayonnaise','sosse','mayo'],ajvar:['Ajvar','','ajvar'],salsa:['Salsa','sosse','salsa'],
+mehl:['Mehl','back','mehl','panier|mais|reis'],paniermehl:['Paniermehl','back','paniermehl|brösel|panko'],zucker:['Zucker','back','zucker','vanille|puder|gelier'],backpulver:['Backpulver','','backpulver'],haferflocken:['Haferflocken','vorrat','haferflocken'],honig:['Honig','aufstrich','honig'],marmelade:['Marmelade','aufstrich','marmelade|konfitüre|gelee'],apfelmus:['Apfelmus','','apfelmus|apfelmark']};
+for(const k in ZUTAT){const z=ZUTAT[k];z.cats=z[1]?z[1].split(','):null;z.yes=new RegExp(z[2],'i');z.no=z[3]?new RegExp(z[3],'i'):null;}
+const REZEPTE=`Spinat mit Kartoffeln und Spiegelei|30|800 g kartoffeln, 600 g spinat, 8 ei, ~100 ml milch|Kartoffeln schälen und in Salzwasser etwa 20 Minuten weich kochen./Spinat in einem Topf langsam erwärmen und mit Salz und Muskat würzen./Eier in etwas Öl braten, bis das Eiweiß fest ist, und alles zusammen anrichten.
+Spaghetti Bolognese|45|500 g nudeln, 500 g hack, 800 g passata, 1 zwiebel, 2 EL tomatenmark, ~1 knoblauch, ~80 g parmesan|Zwiebel und Knoblauch würfeln und in Öl glasig braten./Hackfleisch dazugeben und krümelig braten, bis nichts mehr rosa ist. Tomatenmark kurz mitrösten./Passierte Tomaten zugeben, würzen und mindestens 25 Minuten leise köcheln lassen./Nudeln kochen und mit der Soße servieren.
+Nudeln mit Tomatensoße|25|500 g nudeln, 800 g passata, 1 zwiebel, ~1 knoblauch, ~80 g parmesan|Zwiebel fein würfeln und in Öl weich braten, Knoblauch kurz mitbraten./Tomaten zugeben, mit Salz, Pfeffer und einer Prise Zucker 15 Minuten köcheln lassen./Nudeln kochen und mit der Soße mischen.
+Spaghetti Carbonara|20|500 g nudeln, 200 g speck, 4 ei, 120 g parmesan|Nudeln in Salzwasser kochen und eine Tasse Kochwasser aufheben./Speck in der Pfanne knusprig braten. Eier mit dem geriebenen Käse und viel Pfeffer verrühren./Nudeln zum Speck geben, Pfanne vom Herd nehmen und die Eiermasse mit etwas heißem Kochwasser unterrühren, bis sie cremig wird.
+Schinkennudeln|20|500 g nudeln, 200 g schinken/speck, 4 ei, ~1 zwiebel, ~100 g kaese|Nudeln kochen und abgießen./Schinken und Zwiebel in der Pfanne anbraten, Nudeln dazugeben und leicht bräunen./Verquirlte Eier darübergeben und stocken lassen. Wer mag, streut Käse darüber.
+Nudeln mit Sahnesoße und Schinken|20|500 g nudeln, 200 g schinken/speck, 250 ml sahne, 150 g erbsen, ~80 g parmesan/kaese|Nudeln kochen./Schinken anbraten, Sahne und Erbsen zugeben und 5 Minuten köcheln lassen./Würzen, Nudeln unterheben und mit Käse bestreuen.
+Nudeln mit Spinat und Frischkäse|20|500 g nudeln, 450 g spinat, 200 g frischkaese, ~1 knoblauch, ~80 g parmesan|Nudeln kochen, etwas Kochwasser aufheben./Spinat mit Knoblauch in Öl erhitzen, bis er heiß und die Flüssigkeit verdampft ist./Frischkäse und einen Schuss Kochwasser einrühren, würzen und die Nudeln untermischen.
+Thunfischnudeln|20|500 g nudeln, 2 Dosen thunfisch, 800 g passata, 1 zwiebel, ~1 knoblauch|Zwiebel und Knoblauch in Öl anbraten./Passierte Tomaten zugeben und 10 Minuten köcheln lassen./Abgetropften Thunfisch kurz darin erwärmen und mit den gekochten Nudeln mischen.
+Nudeln mit Pesto|15|500 g nudeln, 1 Glas pesto, ~250 g tomaten, ~125 g mozzarella|Nudeln kochen und etwas Kochwasser aufheben./Pesto mit 3 bis 4 Esslöffeln Kochwasser glatt rühren und mit den Nudeln mischen./Mit halbierten Tomaten und Mozzarella servieren.
+Nudeln mit Lachs und Sahne|25|500 g nudeln, 400 g lachs, 250 ml sahne, 1 zwiebel, ~0.5 zitrone, ~dill|Nudeln kochen. Lachs in Würfel schneiden./Zwiebel glasig braten, Sahne zugeben und kurz einkochen lassen./Lachs hineingeben und 6 bis 8 Minuten gar ziehen lassen. Mit Zitrone und Dill abschmecken.
+Nudelauflauf|50|400 g nudeln, 200 ml sahne, 3 ei, 200 g kaese, 250 g schinken/wurst, ~250 g gemuese|Nudeln knapp gar kochen und den Ofen auf 200 °C vorheizen./Schinken oder Wurst würfeln und mit Nudeln und Gemüse in eine Auflaufform geben./Eier, Sahne, Salz und Pfeffer verquirlen, darübergießen und mit Käse bestreuen./Etwa 30 Minuten goldbraun backen.
+Lasagne|80|250 g lasagne, 600 g hack, 800 g passata, 1 zwiebel, 200 g kaese, 50 g butter, 50 g mehl, 600 ml milch|Hackfleisch mit Zwiebel krümelig durchbraten, Tomaten zugeben, würzen und 20 Minuten köcheln lassen./Butter schmelzen, Mehl einrühren, Milch nach und nach zugießen und rühren, bis die Soße dick wird./Abwechselnd Hacksoße, helle Soße und Platten schichten, mit Käse abschließen./Bei 180 °C etwa 40 Minuten backen.
+Käsespätzle|30|500 g spaetzle, 300 g kaese, 2 zwiebel, 40 g butter|Zwiebeln in Ringe schneiden und in Butter langsam goldbraun braten./Spätzle nach Packung garen./Spätzle und geriebenen Käse in der Pfanne schichten, bis der Käse schmilzt, und mit den Zwiebeln servieren.
+Maultaschen in Brühe|15|8 maultaschen, 1.5 l bruehe, ~2 karotten, ~schnittlauch|Brühe erhitzen und Karotten in feinen Scheiben 5 Minuten darin garen./Maultaschen hineinlegen und etwa 10 Minuten ziehen lassen, nicht sprudelnd kochen./Mit Schnittlauch bestreuen.
+Geröstete Maultaschen mit Ei|20|8 maultaschen, 4 ei, 1 zwiebel, 30 g butter, ~schnittlauch|Maultaschen in Streifen schneiden./Zwiebel in Butter glasig braten, Maultaschen zugeben und von beiden Seiten bräunen./Verquirlte Eier darübergeben, stocken lassen und würzen.
+Maultaschen-Auflauf|40|8 maultaschen, 500 g passata, 150 g mozzarella/kaese, 100 ml sahne|Ofen auf 200 °C vorheizen. Maultaschen in eine Auflaufform legen./Tomaten mit Sahne, Salz und Pfeffer verrühren und darübergießen./Mit Käse belegen und etwa 25 Minuten überbacken.
+Gnocchi mit Tomate und Mozzarella|30|800 g gnocchi, 500 g passata, 250 g mozzarella, ~basilikum|Ofen auf 200 °C vorheizen. Gnocchi 2 Minuten in Salzwasser kochen./Mit den gewürzten Tomaten in einer Auflaufform mischen./Mozzarella darauf verteilen und etwa 20 Minuten backen.
+Gnocchi-Spinat-Pfanne|20|800 g gnocchi, 300 g spinat, 200 g frischkaese/sahne, ~1 knoblauch|Gnocchi in Öl rundum goldbraun braten und herausnehmen./Spinat mit Knoblauch erhitzen, Frischkäse oder Sahne einrühren und würzen./Gnocchi wieder zugeben und kurz durchschwenken.
+Tortellini alla Panna|15|800 g tortellini, 250 ml sahne, 150 g schinken, ~100 g erbsen, ~60 g parmesan|Tortellini nach Packung garen./Schinken anbraten, Sahne und Erbsen zugeben und 4 Minuten köcheln lassen./Tortellini unterheben und mit Parmesan servieren.
+Schupfnudeln mit Sauerkraut|25|1 kg schupfnudeln, 500 g sauerkraut, 150 g speck, 1 zwiebel|Speck und Zwiebel anbraten und herausnehmen./Schupfnudeln in Öl goldbraun braten./Abgetropftes Sauerkraut, Speck und Zwiebel zugeben und alles 5 Minuten zusammen braten.
+Rührei mit Schinken|10|8 ei, 120 g schinken/speck, 20 g butter, ~4 EL milch, ~schnittlauch, ~brot|Eier mit Milch, Salz und Pfeffer verquirlen./Schinken in Butter kurz anbraten./Eier zugeben und bei kleiner Hitze unter Rühren stocken lassen. Dazu passt Brot.
+Strammer Max|10|4 brot, 4 ei, 150 g schinken, 20 g butter, ~gurken|Brot mit Butter bestreichen und mit Schinken belegen./Spiegeleier braten, bis das Eiweiß fest ist./Je ein Ei auf jedes Brot legen, salzen und pfeffern.
+Omelett mit Käse|15|8 ei, 120 g kaese, 30 g butter, ~150 g pilze, ~schnittlauch|Eier mit Salz und Pfeffer verquirlen./In Butter bei mittlerer Hitze stocken lassen, bis die Oberfläche kaum noch flüssig ist./Käse und gebratene Pilze darauf verteilen, zusammenklappen und kurz fertig garen.
+Shakshuka|30|8 ei, 800 g passata, 1 zwiebel, 2 paprika, ~1 knoblauch, ~100 g feta, ~brot|Zwiebel und Paprika in Öl weich braten, Knoblauch kurz mitbraten./Tomaten zugeben, mit Salz, Kreuzkümmel und Paprikapulver 10 Minuten köcheln lassen./Mulden formen, Eier hineinschlagen und zugedeckt 8 Minuten stocken lassen.
+Bauernfrühstück|35|1 kg kartoffeln, 150 g speck/schinken, 6 ei, 1 zwiebel, ~gurken|Kartoffeln kochen, abkühlen lassen und in Scheiben schneiden./In Öl goldbraun braten, dann Speck und Zwiebel mitbraten./Verquirlte Eier darübergeben und stocken lassen. Mit Gewürzgurken servieren.
+Bratkartoffeln mit Wurst|35|1 kg kartoffeln, 400 g wurst, 1 zwiebel, ~gurken, ~senf|Kartoffeln kochen, abkühlen lassen und in Scheiben schneiden./In Öl langsam goldbraun braten, Zwiebel zum Schluss mitbraten./Wurst in Scheiben in einer zweiten Pfanne gut durchbraten und dazugeben.
+Kartoffelsuppe mit Würstchen|40|1 kg kartoffeln, 2 karotten, 1 zwiebel, 1.2 l bruehe, 400 g wurst, ~100 ml sahne|Gemüse schälen, würfeln und in einem Topf kurz anbraten./Brühe zugießen und 20 Minuten weich kochen./Teilweise pürieren, Sahne einrühren und die Wurst in Scheiben darin richtig heiß werden lassen.
+Kartoffelgratin|70|1.2 kg kartoffeln, 400 ml sahne, 150 g kaese, ~1 knoblauch|Ofen auf 180 °C vorheizen. Kartoffeln schälen und in sehr dünne Scheiben schneiden./In eine Form schichten und die mit Salz, Pfeffer, Muskat und Knoblauch gewürzte Sahne darübergießen./Mit Käse bestreuen und etwa 55 Minuten backen, bis die Kartoffeln weich sind.
+Ofenkartoffeln mit Quark|60|1.2 kg kartoffeln, 500 g quark, 3 EL milch, ~schnittlauch, ~1 knoblauch|Ofen auf 200 °C vorheizen. Kartoffeln waschen, halbieren und mit Öl und Salz mischen./Etwa 45 Minuten backen, bis sie weich und goldbraun sind./Quark mit Milch, Kräutern, Salz und Pfeffer glatt rühren und dazu reichen.
+Kartoffelpuffer mit Apfelmus|40|1.2 kg kartoffeln, 2 ei, 1 zwiebel, 3 EL mehl, ~apfelmus|Kartoffeln und Zwiebel fein reiben und in einem Tuch gut ausdrücken./Mit Eiern, Mehl und Salz vermengen./Portionsweise in heißem Öl von jeder Seite 4 Minuten knusprig braten.
+Frikadellen mit Kartoffeln|45|600 g hack, 1 ei, 1 zwiebel, 60 g paniermehl, 800 g kartoffeln, ~1 EL senf|Kartoffeln in Salzwasser kochen./Hackfleisch mit Ei, fein gewürfelter Zwiebel, Paniermehl, Senf, Salz und Pfeffer verkneten und flache Frikadellen formen./In Öl von jeder Seite 6 bis 7 Minuten braten, bis sie innen nicht mehr rosa sind.
+Chili con Carne|45|500 g hack, 800 g passata, 2 Dosen kidney, 1 Dose mais, 1 zwiebel, 2 paprika, ~reis|Hackfleisch mit Zwiebel krümelig durchbraten./Paprika kurz mitbraten, Tomaten zugeben und mit Chili, Kreuzkümmel und Salz würzen./20 Minuten köcheln lassen, abgespülte Bohnen und Mais zugeben und 10 Minuten weitergaren.
+Hackpfanne mit Reis|30|500 g hack, 300 g reis, 400 g gemuese, 1 zwiebel, ~2 EL tomatenmark, ~ajvar|Reis nach Packung kochen./Hackfleisch mit Zwiebel krümelig durchbraten, Tomatenmark oder Ajvar mitrösten./Gemüse und einen Schuss Wasser zugeben, 8 Minuten garen und den Reis unterheben.
+Käse-Lauch-Suppe|35|500 g hack, 3 lauch, 200 g schmelzkaese/frischkaese, 1 l bruehe, ~100 ml sahne|Hackfleisch krümelig braten, bis nichts mehr rosa ist./Lauch in Ringen zugeben und 5 Minuten mitbraten, dann Brühe angießen und 10 Minuten köcheln lassen./Käse einrühren, bis er geschmolzen ist, und abschmecken.
+Gefüllte Paprika|60|4 paprika, 500 g hack, 150 g reis, 500 g passata, 1 zwiebel, ~100 g kaese|Reis knapp gar kochen. Ofen auf 190 °C vorheizen./Hackfleisch mit Reis, Zwiebel, Salz und Pfeffer mischen und in die ausgehöhlten Paprika füllen./Auf die Tomaten in eine Form setzen und etwa 45 Minuten backen, bis das Fleisch durch ist.
+Burger|30|600 g hack, 4 broetchen, 4 Scheiben kaese, 1 zwiebel, ~salat, ~2 tomaten, ~ketchup, ~gurken|Hackfleisch salzen, pfeffern und vier flache Scheiben formen./In einer heißen Pfanne pro Seite etwa 5 Minuten braten, bis das Fleisch durch ist. Zum Schluss Käse auflegen./Brötchen kurz rösten und alles belegen.
+Hähnchencurry mit Reis|35|600 g haehnchen, 400 ml kokosmilch, 300 g reis, 1 zwiebel, 2 EL currypaste, ~300 g gemuese|Reis nach Packung kochen./Hähnchen würfeln und mit der Zwiebel rundum anbraten, Currypaste kurz mitrösten./Kokosmilch und Gemüse zugeben und 12 bis 15 Minuten köcheln lassen, bis das Hähnchen durchgegart ist.
+Gemüsecurry mit Reis|30|800 g gemuese, 400 ml kokosmilch, 300 g reis, 2 EL currypaste, 1 zwiebel, ~1 Dose kichererbsen|Reis nach Packung kochen./Zwiebel anbraten und die Currypaste kurz mitrösten./Gemüse und Kokosmilch zugeben und etwa 12 Minuten garen, bis das Gemüse weich ist.
+Hähnchen-Geschnetzeltes mit Pilzen|35|600 g haehnchen, 300 g pilze, 250 ml sahne, 1 zwiebel, 300 g reis/nudeln|Hähnchen in Streifen in Öl anbraten und herausnehmen./Zwiebel und Pilze kräftig braten, Sahne zugeben und kurz einkochen lassen./Hähnchen wieder zugeben und 8 Minuten garen, bis es durch ist. Mit Reis oder Nudeln servieren.
+Ofenhähnchen mit Gemüse|55|1 kg haehnchen, 800 g kartoffeln, 500 g gemuese, 1 zwiebel, ~1 knoblauch|Ofen auf 200 °C vorheizen. Kartoffeln und Gemüse in Stücke schneiden und mit Öl, Salz und Paprikapulver auf ein Blech geben./Hähnchenteile würzen und obenauf legen./40 bis 45 Minuten backen, bis beim Einstechen klarer Saft austritt.
+Hähnchen süß-sauer mit Reis|30|600 g haehnchen, 300 g reis, 1 ananas, 2 paprika, 100 ml ketchup, 3 EL sojasauce|Reis kochen. Hähnchen würfeln und rundum anbraten./Paprika und Ananasstücke 4 Minuten mitbraten./Ketchup, Sojasoße, einen Schuss Essig und etwas Wasser zugeben und 8 Minuten köcheln lassen, bis das Hähnchen durch ist.
+Hähnchen-Wraps|20|6 wraps, 500 g haehnchen, 1 salat, ~200 g joghurt/schmand, ~2 tomaten, ~1 gurke, ~1 Dose mais|Hähnchen in Streifen schneiden, würzen und 8 bis 10 Minuten braten, bis es durch ist./Joghurt mit Salz, Pfeffer und etwas Knoblauch verrühren./Wraps kurz erwärmen, bestreichen, füllen und einrollen.
+Quesadillas|15|8 wraps, 250 g kaese, ~1 Dose mais, ~1 paprika, ~salsa|Die Hälfte der Wraps mit Käse, Mais und Paprika bestreuen und mit den übrigen bedecken./In einer trockenen Pfanne von jeder Seite 2 bis 3 Minuten braten, bis der Käse schmilzt./In Stücke schneiden und mit Salsa servieren.
+Gebratener Reis mit Ei|20|300 g reis, 4 ei, 250 g erbsen/gemuese, 3 EL sojasauce, ~1 zwiebel, ~150 g schinken|Reis kochen und abkühlen lassen. Reste vom Vortag aus dem Kühlschrank gehen auch./Zwiebel, Gemüse und Schinken in Öl braten, Eier dazugeben und stocken lassen./Reis zugeben, kräftig heiß braten und mit Sojasoße würzen.
+Risotto mit Pilzen|40|350 g risotto, 300 g pilze, 1 zwiebel, 1 l bruehe, 80 g parmesan, 40 g butter|Pilze anbraten und herausnehmen. Zwiebel in etwas Butter glasig braten, Reis kurz mitrösten./Heiße Brühe nach und nach zugießen und etwa 20 Minuten rühren, bis der Reis cremig ist./Pilze, Butter und Parmesan unterrühren.
+Milchreis|35|250 g milchreis, 1 l milch, 3 EL zucker, ~apfelmus, ~200 g beeren|Milch mit Zucker und einer Prise Salz aufkochen./Reis einrühren und bei kleiner Hitze etwa 30 Minuten quellen lassen, dabei oft rühren./Mit Zimt, Apfelmus oder Beeren servieren.
+Linseneintopf mit Würstchen|50|400 g linsen, 2 karotten, 2 kartoffeln, 1 zwiebel, 1.5 l bruehe, 400 g wurst|Zwiebel, Karotten und Kartoffeln würfeln und kurz anbraten./Linsen und Brühe zugeben und je nach Sorte 30 bis 40 Minuten weich kochen./Wurst in Scheiben darin richtig heiß werden lassen und mit einem Schuss Essig abschmecken.
+Erbsensuppe|30|800 g erbsen, 500 g kartoffeln, 1 zwiebel, 1 l bruehe, ~100 ml sahne, ~300 g wurst|Zwiebel und Kartoffelwürfel kurz anbraten, Brühe zugeben und 12 Minuten kochen./Erbsen zugeben und 5 Minuten weiterkochen, dann pürieren./Sahne einrühren. Wurst in Scheiben gut erhitzen und hineingeben.
+Tomatensuppe|25|800 g passata, 1 zwiebel, 400 ml bruehe, ~100 ml sahne, ~1 knoblauch, ~brot|Zwiebel und Knoblauch in Öl weich braten./Tomaten und Brühe zugeben, 15 Minuten köcheln lassen und pürieren./Mit Salz, Zucker und Sahne abschmecken. Dazu passt geröstetes Brot.
+Currywurst mit Pommes|30|4 wurst, 1 kg pommes, 250 ml ketchup, 1 zwiebel, ~1 EL tomatenmark|Pommes nach Packung im Ofen backen./Wurst rundum gut durchbraten./Zwiebel fein würfeln und anbraten, Ketchup, Currypulver und einen Schuss Wasser zugeben und 5 Minuten köcheln lassen. Über die Wurst geben.
+Wurstgulasch|30|500 g wurst, 2 paprika, 1 zwiebel, 500 g passata, 500 g nudeln|Zwiebel und Wurstscheiben kräftig anbraten./Paprika kurz mitbraten, Tomaten zugeben, mit Paprikapulver würzen und 15 Minuten köcheln lassen./Mit den gekochten Nudeln servieren.
+Fischstäbchen mit Kartoffelpüree|35|20 fischstaebchen, 1 kg kartoffeln, 200 ml milch, 40 g butter, ~300 g erbsen/spinat|Kartoffeln schälen, kochen und abgießen./Mit heißer Milch und Butter stampfen, mit Salz und Muskat würzen./Fischstäbchen nach Packung garen, Gemüse erwärmen und alles anrichten.
+Lachs aus dem Ofen mit Brokkoli|35|600 g lachs, 1 brokkoli, 800 g kartoffeln, 1 zitrone, ~dill|Ofen auf 180 °C vorheizen. Kartoffeln in Salzwasser kochen./Lachs würzen, mit Zitrone belegen und 15 bis 18 Minuten backen, bis er sich leicht zerteilen lässt./Brokkoli 5 Minuten in Salzwasser garen und alles anrichten.
+Pizza vom Blech|35|1 pizzateig, 250 g passata, 250 g mozzarella/kaese, ~100 g salami/schinken, ~1 paprika, ~150 g pilze|Ofen auf 220 °C vorheizen und den Teig auf ein Blech legen./Passierte Tomaten mit Salz und Oregano würzen und darauf verstreichen./Belegen, mit Käse bestreuen und 15 bis 18 Minuten backen.
+Pizzabrötchen|20|6 broetchen, 200 g salami/schinken, 200 g kaese, 150 g schmand/sahne, ~1 paprika|Ofen auf 200 °C vorheizen. Brötchen halbieren./Salami, Paprika und Käse fein schneiden und mit Schmand, Salz und Oregano mischen./Auf die Hälften streichen und 10 bis 12 Minuten backen.
+Überbackene Toasts|15|8 brot, 8 Scheiben schinken, 8 Scheiben kaese, ~20 g butter, ~1 ananas|Ofen auf 200 °C vorheizen und das Brot leicht antoasten./Mit Butter, Schinken, Ananas und Käse belegen./Etwa 8 Minuten überbacken, bis der Käse verläuft.
+Tomate-Mozzarella mit Brot|10|500 g tomaten, 250 g mozzarella, ~basilikum, ~brot|Tomaten und Mozzarella in Scheiben schneiden und abwechselnd auslegen./Mit Salz, Pfeffer, Olivenöl und etwas Balsamico würzen./Mit Basilikum und Brot servieren.
+Gurkensalat|10|2 gurke, 150 g schmand/joghurt, ~dill, ~1 zwiebel|Gurken in dünne Scheiben hobeln, leicht salzen und nach 5 Minuten ausdrücken./Schmand mit Dill, Pfeffer, etwas Essig und einer Prise Zucker verrühren./Alles mischen und gleich servieren.
+Nudelsalat|30|500 g nudeln, 300 g wurst, 200 g erbsen, 150 g mayo, 150 g joghurt, ~gurken, ~1 Dose mais|Nudeln kochen und abkühlen lassen, Erbsen in den letzten 3 Minuten mitkochen./Mayonnaise, Joghurt, Salz, Pfeffer und etwas Gurkenwasser verrühren./Mit gewürfelter Wurst und Gewürzgurken mischen und bis zum Essen kalt stellen.
+Thunfischsalat|15|2 Dosen thunfisch, 1 Dose mais, 1 salat, 1 zwiebel, ~4 ei, ~1 gurke|Eier etwa 10 Minuten hart kochen und abschrecken./Salat waschen und mit Mais, Zwiebelringen, Gurke und Thunfisch anrichten./Mit Öl, Essig, Salz und Pfeffer anmachen und mit Ei belegen.
+Ofenfeta mit Nudeln|40|400 g feta, 800 g tomaten, 500 g nudeln, 1 knoblauch|Ofen auf 200 °C vorheizen. Feta in eine Form legen, Tomaten und Knoblauch drumherum verteilen und mit Öl beträufeln./Etwa 30 Minuten backen, bis die Tomaten aufplatzen./Alles verrühren und mit den gekochten Nudeln mischen.
+Wraps mit Frischkäse und Lachs|10|6 wraps, 200 g frischkaese, 200 g raeucherlachs, ~1 gurke, ~salat|Wraps mit Frischkäse bestreichen und leicht pfeffern./Mit Lachs, Gurkenstreifen und Salat belegen./Fest einrollen und schräg halbieren.
+Pfannkuchen|25|300 g mehl, 500 ml milch, 4 ei, ~30 g butter, ~marmelade, ~apfelmus|Mehl, Milch, Eier und eine Prise Salz glatt rühren und 10 Minuten stehen lassen./Portionsweise in wenig Butter oder Öl von beiden Seiten goldgelb backen./Süß mit Marmelade oder herzhaft mit Käse und Schinken füllen.
+Kaiserschmarrn|30|200 g mehl, 350 ml milch, 4 ei, 2 EL zucker, 40 g butter, ~apfelmus|Eier trennen. Eigelb mit Mehl, Milch, Zucker und einer Prise Salz verrühren, Eiweiß steif schlagen und unterheben./In Butter bei mittlerer Hitze stocken lassen, wenden und fertig backen./In Stücke reißen und mit Puderzucker und Apfelmus servieren.
+Arme Ritter|15|8 brot, 3 ei, 250 ml milch, 1 EL zucker, 40 g butter, ~marmelade|Eier, Milch und Zucker verquirlen./Brot darin wenden, bis es sich vollgesogen hat./In Butter von beiden Seiten goldbraun braten, bis das Ei fest ist.
+Waffeln|30|125 g butter, 100 g zucker, 3 ei, 250 g mehl, 200 ml milch, 2 TL backpulver, ~beeren|Weiche Butter mit Zucker und Eiern schaumig rühren./Mehl mit Backpulver mischen und mit der Milch unterrühren./Im Waffeleisen goldbraun backen.
+Quark mit Früchten|5|500 g quark, 4 EL milch, 300 g beeren/banane/apfel, ~2 EL honig/marmelade|Quark mit Milch und Honig oder Marmelade cremig rühren./Obst waschen und klein schneiden./Zusammen in Schälchen schichten.
+Haferbrei mit Obst|10|250 g haferflocken, 1 l milch, 2 banane/apfel, ~honig|Haferflocken mit Milch und einer Prise Salz aufkochen./Bei kleiner Hitze etwa 4 Minuten rühren, bis der Brei cremig ist./Mit Obst und etwas Honig servieren.
+Bananenkuchen|65|3 banane, 250 g mehl, 125 g butter, 120 g zucker, 2 ei, 2 TL backpulver|Ofen auf 180 °C vorheizen. Reife Bananen zerdrücken./Weiche Butter mit Zucker und Eiern schaumig rühren, dann Bananen, Mehl und Backpulver unterrühren./In einer gefetteten Kastenform etwa 50 Minuten backen, bis an einem Holzstäbchen nichts mehr klebt.`.split('\n').filter(Boolean).map(l=>{const [name,min,z,s]=l.split('|');return {name,min:+min,steps:s.split('/').map(x=>x.trim()),z:z.split(',').map(x=>{x=x.trim();const opt=x[0]==='~',t=(opt?x.slice(1):x).split(' '),keys=t.pop().split('/'),n=t.length?parseFloat(t.shift()):null;return {opt,n,u:t.join(' '),keys};})};});
+/* Was ist da? Abgelaufenes Fleisch, abgelaufener Fisch und abgelaufene Wurst zählen nicht. */
+function larder(){const m={},a=items.filter(i=>i.status!=='list').map(it=>({it,c:inf(it).cat})).filter(x=>!(meaty(x.c)&&it_over(x.it)));
+  for(const k in ZUTAT){const z=ZUTAT[k],f=a.find(x=>(!z.cats||z.cats.includes(x.c))&&z.yes.test(x.it.name)&&!(z.no&&z.no.test(x.it.name)));if(f)m[k]=f.it;}return m;}
+const it_over=it=>!!it.expires&&diff(it.expires)<0;
+const gives=(m,z)=>{const k=z.keys.find(k=>m[k]);return k?m[k]:null;},zName=z=>z.keys.map(k=>ZUTAT[k][0]).join(' oder ');
+function amount(z,p){if(z.n===null)return '';let n=z.n*p/4;n=/^(g|ml)$/.test(z.u)&&n>=20?Math.round(n/5)*5:n<10?Math.round(n*2)/2||.5:Math.round(n);let u=z.u;if(n===1)u=u.replace('Dosen','Dose').replace('Scheiben','Scheibe');else if(n>1)u=u.replace(/^Dose$/,'Dosen').replace(/^Glas$/,'Gläser');return (String(n).replace('.',',')+' '+u).trim();}
+let allRec=false,portions=Math.min(8,Math.max(1,+ls.get('vorrat.portions')||4));
+function recipes(){
+  const m=larder(),a=REZEPTE.map(r=>({r,miss:r.z.filter(z=>!z.opt&&!gives(m,z)),have:r.z.filter(z=>gives(m,z)).length})).filter(x=>x.have).sort((x,y)=>x.miss.length-y.miss.length||y.have-x.have||x.r.min-y.r.min);
+  const row=({r,miss})=>h('button',{class:'rz',type:'button',onclick:()=>recipe(r)},pic(info(ZUTAT[r.z[0].keys[0]][0]).pic),h('span',null,h('b',null,r.name),h('small',null,r.min+' Min'+(miss.length?' · fehlt: '+miss.map(zName).join(', '):'')))),
+    part=(t,x)=>x.length?h('section',null,h('h2',{class:'gh'},t),x.map(row)):null,n=k=>a.filter(x=>x.miss.length===k),rest=a.filter(x=>x.miss.length>2);
+  sheet(h('h2',{class:'sh'},'Rezepte',xx()),
+    a.length?[part('Alles da',n(0)),part('Eine Zutat fehlt',n(1)),part('Zwei Zutaten fehlen',n(2)),allRec?part('Mehr fehlt',rest):rest.length?h('button',{class:'li ac',type:'button',onclick:()=>{allRec=true;const y=$('sheet').scrollTop;recipes();$('sheet').scrollTop=y;}},'Weitere Rezepte'):null]:h('p',null,'Trag ein, was ihr dahabt. Dann steht hier, was sich daraus kochen lässt.'),
+    h('p',{class:'foot2'},'Salz, Pfeffer, Öl, Essig und übliche Gewürze setze ich voraus. Ob die Menge reicht, siehst du im Rezept.'));
+}
+function recipe(r){
+  const draw=()=>{
+    const m=larder(),rows=r.z.map(z=>({z,it:gives(m,z),on:z.keys.some(k=>listed(ZUTAT[k][0]))})),need=rows.filter(x=>!x.it&&!x.on&&!x.z.opt),l=curList(),set=k=>{portions=Math.min(8,Math.max(1,portions+k));ls.set('vorrat.portions',portions);const y=$('sheet').scrollTop;draw();$('sheet').scrollTop=y;};
+    sheet(h('h2',{class:'sh rh'},h('button',{class:'xx',type:'button','aria-label':'Zurück zu den Rezepten',onclick:recipes},svg('M14.500 5.500L8 12l6.500 6.500',2,20)),h('span',null,r.name),xx()),
+      h('div',{class:'fr'},h('label',null,r.min+' Minuten'),h('span',{class:'val'},portions===1?'1 Person':portions+' Personen'),h('span',{class:'pm'},h('button',{type:'button','aria-label':'Weniger Personen',onclick:()=>set(-1)},'−'),h('button',{type:'button','aria-label':'Mehr Personen',onclick:()=>set(1)},'+'))),
+      rows.map(({z,it,on})=>h('div',{class:'zt'},h('div',null,h('b',null,[amount(z,portions),zName(z)].filter(Boolean).join(' ')),it?h('small',null,it.name+(showQty(it.qty)?', '+showQty(it.qty):'')+(it_over(it)?', Datum überschritten':'')):null),h('span',{class:it||on||z.opt?'':'no'},it?PLACE[it.status]:on?'auf der Liste':z.opt?'wer mag':'fehlt'))),
+      h('ol',{class:'st2'},r.steps.map(s=>h('li',null,s))),
+      need.length&&l?h('div',{class:'acts'},btn('Fehlendes auf '+l.name,'p',()=>{for(const {z} of need)add(ZUTAT[z.keys[0]][0],{status:'list',qty:/EL|TL/.test(z.u)?'':amount(z,portions)});draw();toast(need.length===1?ZUTAT[need[0].z.keys[0]][0]+' steht auf '+l.name+'.':need.length+' Zutaten stehen auf '+l.name+'.');})):null);
+  };draw();
+}
+const xx=()=>xbtn();
+/* ---------- Namen kürzen, unpassende Haltbarkeit finden ---------- */
+function tidy(t){
+  let s=String(t||'').replace(/\s+/g,' ').trim().replace(/\b[A-ZÄÖÜ]{4,}\b/g,w=>w[0]+w.slice(1).toLowerCase()).replace(/^([A-ZÄÖÜ]{3})&([A-ZÄÖÜ])([A-ZÄÖÜa-zäöü]+)/,(_,a,b,c)=>a[0]+a.slice(1).toLowerCase()+'&'+b+c.toLowerCase());
+  const o=s;
+  s=s.replace(/^(aldi|lidl|penny|rewe|edeka|netto|kaufland|norma)( süd| nord)?\s+(?=\S)/i,'').replace(/\s+aus der k.*$/i,'').replace(/\s*\d+([.,]\d+)?\s*%.*$/,'').replace(/\s\d+\s?x\s/i,' ').replace(/\s+[-–]\s+.*$/,'').replace(/^käse (?=leerdammer)/i,'');
+  const c=s.split(', ');if(c.length>1)s=!c[0].includes(' ')&&c[1].toLowerCase().includes(c[0].toLowerCase())?c[1]:c[0];
+  const w=s.split(' ');s=w.filter((x,i)=>w.findIndex(y=>y.toLowerCase()===x.toLowerCase())===i).join(' ');
+  /* immer noch lang: nach dem Wort aufhören, das sagt, was es ist */
+  if(s.length>28){const p=s.split(' ');let at=-1;p.forEach((x,i)=>{if(at<0&&!/^(leerdammer|philadelphia|spreewaldhof)/i.test(x)&&!/[a-zäöü]{3}(ig|isch|ell)$/.test(x)&&detect(x))at=i;});if(at>=0&&at<p.length-1)s=p.slice(0,at+1).join(' ');}
+  s=s.replace(/[\s,.;:-]+$/,'');return s.length>=3?cap(s):cap(o);
+}
+const OLD=1798293600000;
+function oddities(){
+  const out=[];
+  for(const it of items){if(it.status==='list'||!(it.addedAt<OLD)||!it.expires)continue;
+    const nm=tidy(it.name),n=keep({...it,name:nm,status:it.status==='freezer'?'freezer':'fridge'},it.status),far=it.days>0&&n>0&&Math.max(it.days/n,n/it.days)>=2.5;
+    if(nm!==it.name||far)out.push({it,nm,days:far?n:0,exp:far?addDays(it.boughtAt||today(),n):null});}
+  return out.sort((a,b)=>!!b.days-!!a.days||a.nm.localeCompare(b.nm,'de'));
+}
+const dShort=s=>new Date(s+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'2-digit'});
+function cleanup(){
+  const a=oddities(),on=new Map(a.map(x=>[x,true])),b=btn('Übernehmen','p',()=>{
+    const names=new Map();for(const [x,y] of on)if(y){names.set(x.it.name,x.nm);patch(x.it,{name:x.nm,qty:qfix(x.it.qty),...(x.days?{days:x.days,expires:x.exp}:{})});}
+    for(const [o,n] of names){if(o===n)continue;const p=places[pkey(o)];if(p&&!places[pkey(n)])learn(n,{...strip(p),name:n});for(const id in products)if(products[id].name===o)write('products',id,'update',{name:n,qty:qfix(products[id].qty)});}
+    close();toast(names.size===1?'Ein Artikel ist aufgeräumt.':names.size?names.size+' Artikel sind aufgeräumt.':'Nichts geändert.');});
+  sheet(h('h2',{class:'sh'},'Aufräumen',xx()),h('p',null,a.length?'So würde ich Namen und Daten vom ersten Scannen ändern. Schalte aus, was bleiben soll.':'Hier ist alles in Ordnung.'),
+    a.map(x=>h('div',{class:'cl'},h('div',null,h('b',null,x.nm),x.nm!==x.it.name?h('small',null,'bisher '+x.it.name):null,x.days?h('small',{class:'dt'},'haltbar bis '+dShort(x.exp)+' statt '+dShort(x.it.expires)):null),sw(true,v=>on.set(x,v),x.nm+' ändern'))),
+    a.length?h('div',{class:'acts'},btn('Später','',close),b):null);
+}
 
 /* ---------- Scanner ---------- */
 let zx=null,native=null,stream=null,camOff=false,loop=0;
@@ -786,6 +953,8 @@ $('photo').addEventListener('change',async e=>{
 function found(code){product(code,null);}
 /* Open Food Facts und die Schwesterdatenbanken für Kosmetik und Haushalt. Kein Konto, kein Schlüssel. */
 const TAGS=[['eis',/ice-creams|sorbets/],['kaese',/cheeses/],['milch',/dairies|milks|yogurts|eggs|creams|butters|plant-based-milk/],['wurst',/sausages|hams|salamis|cured|prepared-meats|bacons/],['fleisch',/meats|fishes|seafood|meat-alternatives/],['sosse',/sauces|condiments|mustards|mayonnaises|ketchups|dips/],['aufstrich',/spreads|jams|honeys/],['gewuerz',/vegetable-oils|vinegars|spices|salts|broths/],['back',/flours|sugars|baking/],['fertig',/meals|pizzas|soups|frozen/],['getraenke',/(^| )en:(beverages|waters|juices|coffees|teas|beers|wines)/],['brot',/breads|pastries|viennoiseries|cakes/],['suess',/snacks|chocolates|candies|biscuits|confectioneries|nuts/],['veg',/fresh-(vegetables|fruits)/]];
+/* „6 x 1,5 l“ sind sechs Flaschen, „20 x 2 g“ ist eine Schachtel Teebeutel */
+function packQty(q){q=qfix(q).slice(0,30);const v=split(q),m=num(v.size);if(v.n<2||!m)return q;return /^(g|ml)$/i.test(m.u)&&m.n<30?String(Math.round(v.n*m.n))+' '+m.u:join(v.n,v.size);}
 async function lookup(code,signal){
   let reached=false;
   for(const [host,cat] of [['openfoodfacts',null],['openbeautyfacts','drogerie'],['openproductsfacts','drogerie']]){
@@ -793,7 +962,7 @@ async function lookup(code,signal){
     try{const r=await fetch('https://world.'+host+'.org/api/v3/product/'+code+'?fields=product_name,product_name_de,brands,quantity,categories_tags',{signal,credentials:'omit'});j=await r.json();reached=true;}catch(e){if(signal.aborted)throw e;continue;}
     const p=j&&j.product,n=p&&String(p.product_name_de||p.product_name||'').trim();if(!n)continue;
     const b=String(p.brands||'').split(',')[0].trim(),t=(Array.isArray(p.categories_tags)?p.categories_tags:[]).join(' '),g=TAGS.find(x=>x[1].test(t));
-    return {found:true,name:(b&&!n.toLowerCase().includes(b.toLowerCase())?b+' '+n:n).slice(0,60),qty:qfix(p.quantity).slice(0,30),cat:cat||(g?g[0]:'vorrat')};
+    return {found:true,name:tidy((b&&!n.toLowerCase().includes(b.toLowerCase())?b+' '+n:n)).slice(0,60),qty:packQty(p.quantity),cat:cat||(g?g[0]:'vorrat')};
   }
   if(!reached)throw new Error('offline');return null;
 }
@@ -804,7 +973,7 @@ function product(code,img){
   const st=h('p',{class:'x1',role:'status'},known?'Schon bekannt':'Kein Barcode erkannt');
   const go=x=>()=>{
     const v=f.read();if(!v.name){$('f-name').focus();st.textContent='Trag noch einen Namen ein.';return;}
-    if(code&&(!known||known.name!==v.name||(known.qty||'')!==v.qty||f.changed))write('products',code,'set',{name:v.name,qty:v.qty,cat:f.cat,place:tab==='list'||f.changed?f.place:null});
+    if(code&&(!known||known.name!==v.name||(known.qty||'')!==f.size()||f.changed))write('products',code,'set',{name:v.name,qty:f.size(),cat:f.cat,place:tab==='list'||f.changed?f.place:null});
     if(f.changed||f.staple!==undefined)learn(v.name,{...f.teach(),...(tab==='list'?{place:f.place}:{})});
     onClose=null;close();let m;
     if(x.status)m=add(v.name,{...v,...x});
@@ -816,7 +985,7 @@ function product(code,img){
     h('div',{class:'acts'},tab==='list'?[btn('In den Wagen','',go({status:'list',cart:true})),btn('Auf die Liste','p',go({status:'list',cart:false}))]:[btn('Abbrechen','',close),btn('Einräumen','p',go({}))]));
   if(known)return;
   const ctl=new AbortController();onClose=()=>ctl.abort();
-  const fill=(r,src)=>{if(ctl.signal.aborted)return;if(r&&r.found&&typeof r.name==='string'&&r.name.trim()){if(!f.typed){$('f-name').value=r.name.slice(0,60);f.setName(r.name);if(!info(r.name).known&&CATS[r.cat]){f.setCat(r.cat);if(!f.touched)f.setPlace(CATDEF[r.cat][1]);f.onpic();}if(!$('f-qty').value&&typeof r.qty==='string')$('f-qty').value=r.qty.slice(0,60);}st.textContent=src+' Stimmt das?';}else st.textContent='Nicht gefunden. Trag den Namen einmal ein, danach kennt die App ihn.';};
+  const fill=(r,src)=>{if(ctl.signal.aborted)return;if(r&&r.found&&typeof r.name==='string'&&r.name.trim()){if(!f.typed){$('f-name').value=r.name.slice(0,60);f.setName(r.name);if(!info(r.name).known&&CATS[r.cat]){f.setCat(r.cat);if(!f.touched)f.setPlace(CATDEF[r.cat][1]);f.onpic();}if(!$('f-qty').value&&typeof r.qty==='string')f.setQty(r.qty.slice(0,60));}st.textContent=src+' Stimmt das?';}else st.textContent='Nicht gefunden. Trag den Namen einmal ein, danach kennt die App ihn.';};
   (async()=>{
     if(!code){st.textContent='Kein Barcode erkannt. Trag den Namen ein oder versuch ein schärferes Foto.';return;}
     if(code.length===13&&code[0]==='2'){st.textContent='Diesen Barcode vergibt der Laden selbst. Trag den Namen ein.';return;}
@@ -830,11 +999,12 @@ function product(code,img){
 
 /* ---------- Start ---------- */
 for(const k of TABS)$('t-'+k).addEventListener('click',()=>setTab(k));
-$('plus').addEventListener('click',openAdder);$('gear').addEventListener('click',settings);
+$('plus').addEventListener('click',openAdder);$('gear').addEventListener('click',settings);$('rz').addEventListener('click',()=>{allRec=false;recipes();});
 $('scan').addEventListener('click',scan);$('as').addEventListener('click',()=>{closeAdder();scan();});$('cam-x').addEventListener('click',stopCam);$('cam-photo').addEventListener('click',()=>{stopCam();$('photo').click();});
 addEventListener('online',renderSync);addEventListener('offline',renderSync);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();else render();});
 setInterval(()=>{if($('scrim').hidden)render();},36e5);
+const BUILD=6;
 /* ---------- Haushalt: anlegen, beitreten, einladen ---------- */
 FB.onError=e=>{failed=true;renderSync();toast(e.code==='permission-denied'?'Kein Zugriff mehr. Lass dir einen neuen Einladungslink schicken.':'Nicht gespeichert. Versuch es noch einmal.');};
 const keyIn=t=>{const m=String(t||'').match(/k=([\w-]{20,})/)||String(t||'').trim().match(/^([\w-]{20,})$/);return m?m[1]:null;};
@@ -876,7 +1046,52 @@ async function invite(){
   const url=linkFor(k),say=async()=>{try{await navigator.clipboard.writeText(url);toast('Link kopiert.');}catch(e){toast('Kopieren hat nicht geklappt.');}};
   sheet(h('h2',{class:'sh'},'Familie einladen',xbtn()),h('p',null,'Wer diesen Link öffnet, ist dabei und kann alles sehen und ändern. Schick ihn nur an Leute, denen du vertraust.'),h('div',{class:'acts'},btn('Kopieren','',say),navigator.share?btn('Teilen','p',()=>navigator.share({title:'Vorrat',text:'Unsere Einkaufsliste und Vorräte:',url}).catch(()=>{})):null));
 }
-function backup(){const o={};for(const c of COLL)o[c]=server[c];const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'})),download:'vorrat-sicherung-'+today()+'.json'});document.body.append(a);a.click();a.remove();}
+const pack=()=>{const o={};for(const c of COLL)o[c]=server[c];return o;};
+async function backup(){
+  const name='vorrat-sicherung-'+today()+'.json',t=JSON.stringify(pack());
+  if(ios&&navigator.canShare){const f=new File([t],name,{type:'application/json'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});}catch(e){if(e.name!=='AbortError')toast('Speichern hat nicht geklappt.');}return;}}
+  const a=h('a',{href:URL.createObjectURL(new Blob([t],{type:'application/json'})),download:name});document.body.append(a);a.click();a.remove();
+}
+/* Jeden Tag ein Stand auf diesem Gerät, die letzten sieben bleiben */
+const snaps=()=>{try{const a=JSON.parse(ls.get('vorrat.snap')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}};
+function snap(){const a=snaps();if(!items.length||(a[0]&&a[0].day===today()))return;ls.set('vorrat.snap',JSON.stringify([{day:today(),data:pack()},...a].slice(0,7)));}
+/* Nur bekannte Felder in der richtigen Form übernehmen */
+const FIELDS={items:{name:'s',cat:'s',qty:'s',note:'s',status:'s',listId:'s',boughtAt:'s',expires:'s',place:'s',addedAt:'n',days:'n',cart:'b',sample:'b'},lists:{name:'s',order:'n'},places:{name:'s',cat:'s',place:'s',pic:'s',days:'n',count:'n',v:'n',own:'b',staple:'b'},products:{name:'s',qty:'s',cat:'s',place:'s'}};
+function clean(j){
+  if(!j||typeof j!=='object'||!j.items||!j.lists)return null;const o={},T={s:'string',n:'number',b:'boolean'};
+  for(const c of COLL){o[c]={};for(const id in j[c]||{}){const d=j[c][id];if(!/^[\w-]{1,120}$/.test(id)||!d||typeof d.name!=='string'||!d.name)continue;const e={};for(const k in FIELDS[c])if(d[k]===null||typeof d[k]===T[FIELDS[c][k]])e[k]=typeof d[k]==='string'?d[k].slice(0,120):d[k];
+    if(c==='items'&&(!['list',...STORE].includes(e.status)||(e.status!=='list'&&!/^\d{4}-\d\d-\d\d$/.test(e.expires||''))))continue;o[c][id]=e;}}
+  return o;
+}
+const canon=d=>JSON.stringify(Object.keys(d||{}).filter(k=>k!=='id').sort().map(k=>[k,d[k]]));
+function changes(o){const ops=[];for(const c of COLL){for(const id in o[c])if(!server[c][id]||canon(server[c][id])!==canon(o[c][id]))ops.push([c+'/'+id,o[c][id]]);for(const id in server[c])if(!o[c][id])ops.push([c+'/'+id,null]);}return ops;}
+function restore(){
+  const f=h('input',{type:'file',accept:'.json,application/json',hidden:true,id:'r-f'}),st=h('p',{class:'gm',role:'status'}),count=o=>{const n=Object.keys(o.items||{}).length;return n===1?'1 Artikel':n+' Artikel';};
+  f.addEventListener('change',async()=>{let o=null;try{o=clean(JSON.parse(await f.files[0].text()));}catch(e){}if(o)restoreAsk(o,'aus der Datei');else st.textContent='Das ist keine Sicherung von Vorrat.';});
+  sheet(h('h2',{class:'sh'},'Wiederherstellen',xbtn()),h('p',null,'Setzt Listen und Vorräte für alle auf einen früheren Stand zurück.'),
+    snaps().map(x=>h('button',{class:'li go',type:'button',onclick:()=>{const o=clean(x.data);if(o)restoreAsk(o,'von '+dayName(x.day+'T12:00'));}},h('span',null,cap(dayName(x.day+'T12:00'))),h('span',{class:'val rs'},count(x.data)))),
+    h('button',{class:'li ac',type:'button',onclick:()=>f.click()},'Aus einer Datei laden'),f,st);
+}
+function restoreAsk(o,von){
+  const ops=changes(o);if(!ops.length){toast('Das ist genau der jetzige Stand.');return;}
+  const back=Object.keys(o.items).filter(k=>!server.items[k]).length,gone2=Object.keys(server.items).filter(k=>!o.items[k]).length,mod=Object.keys(o.items).filter(k=>server.items[k]&&canon(o.items[k])!==canon(server.items[k])).length,before=clean(pack()),st=h('p',{class:'gm',role:'status'});
+  const run=async(list,msg,undo)=>{try{await soon(FB.bulk(list),20000);}catch(e){return false;}FB.log({at:Date.now(),who:ls.get('vorrat.name')||'',act:'restore',where:'',name:'Stand '+von});close();toast(msg,undo?'Rückgängig':'',undo);return true;};
+  const b=btn('Zurücksetzen','d',async()=>{b.disabled=true;st.textContent='Einen Moment …';if(!await run(ops,'Der Stand '+von+' ist wieder da.',()=>run(changes(before),'Alles wieder wie vorher.'))){b.disabled=false;st.textContent='Das hat nicht geklappt. Prüfe dein Internet.';}});
+  sheet(h('h2',null,'Stand '+von+' laden?'),h('p',null,[back?back+' Artikel '+(back===1?'kommt':'kommen')+' zurück.':'',gone2?gone2+' seitdem neue '+(gone2===1?'verschwindet':'verschwinden')+'.':'',mod?mod+' '+(mod===1?'wird':'werden')+' zurückgesetzt.':'','Das gilt für die ganze Familie.'].filter(Boolean).join(' ')),st,h('div',{class:'acts'},btn('Abbrechen','',restore),b));
+}
+/* ---------- Neue Version ---------- */
+let asked=0;
+async function checkUpdate(){
+  if(Date.now()-asked<18e5||navigator.onLine===false)return;asked=Date.now();
+  try{const r=await fetch('sw.js?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).match(/'vorrat-(\d+)'/);$('upd').hidden=!(v&&+v[1]>BUILD);}catch(e){asked=0;}
+}
+async function update(){
+  $('upd').disabled=true;$('upd').textContent='Wird geladen …';
+  try{for(const k of await caches.keys())await caches.delete(k);const r=await navigator.serviceWorker.getRegistration();if(r)await soon(r.update(),5000);}catch(e){}
+  location.reload();
+}
+$('upd').addEventListener('click',update);addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});setTimeout(checkUpdate,2500);setInterval(checkUpdate,36e5);
+onUse=it=>FB.log({at:Date.now(),who:ls.get('vorrat.name')||'',act:'use',where:it.status,name:it.name});
 
 /* ---------- Mitglieder ---------- */
 let ME={},watching=false,told=false,leaving=false;
@@ -894,7 +1109,7 @@ function watchMe(){
 async function gone(){
   if(leaving)return;leaving=true;const ks=[...new Set([keyIn(location.hash),ls.get('vorrat.key')].filter(Boolean))];
   for(const k of ks){try{await soon(FB.join(k,ls.get('vorrat.name')),20000);entered(k);leaving=false;return;}catch(e){if(e.code!=='permission-denied'){leaving=false;return;}}}
-  for(const x of ['vorrat.key','vorrat.in'])ls.set(x,'');ls.set('vorrat.out','1');
+  for(const x of ['vorrat.key','vorrat.in','vorrat.snap'])ls.set(x,'');ls.set('vorrat.out','1');
   try{await soon(FB.forget(),4000);}catch(e){}
   history.replaceState(null,'',location.pathname);location.reload();
 }
@@ -937,7 +1152,7 @@ function note(c,a,b){
   else{act='in';where=b.status;}
   FB.log({at:Date.now(),who:ls.get('vorrat.name')||'',act,where,name:o.name});
 }
-const did2=e=>({add:'auf '+(e.where||'die Liste')+' gesetzt',rem:'von '+(e.where||'der Liste')+' gestrichen',buy:'gekauft',use:'verbraucht'+(PLACE[e.where]?' ('+PLACE[e.where]+')':''),in:INTO[e.where]||'eingeräumt',newlist:'als Liste angelegt',dellist:'als Liste gelöscht'})[e.act]||'';
+const did2=e=>({add:'auf '+(e.where||'die Liste')+' gesetzt',rem:'von '+(e.where||'der Liste')+' gestrichen',buy:'gekauft',use:'verbraucht'+(PLACE[e.where]?' ('+PLACE[e.where]+')':''),in:INTO[e.where]||'eingeräumt',newlist:'als Liste angelegt',dellist:'als Liste gelöscht',restore:'wiederhergestellt'})[e.act]||'';
 async function activity(){
   sheet(h('h2',{class:'sh'},'Aktivitäten',xbtn()),h('p',{id:'ak'},'Wird geladen …'));let a;
   try{a=await soon(FB.logs(),12000);}catch(e){if($('ak'))$('ak').textContent='Dafür brauchst du kurz Internet.';return;}
@@ -955,7 +1170,7 @@ let on=false;
 function listen(){
   if(on)return;on=true;db=FB.data;const got={};
   const slow=setTimeout(()=>{if(mode==='wait')$('view').replaceChildren(hint('Noch keine Daten. Prüfe dein Internet.'));},12000);
-  for(const c of COLL)db.collection(c).onSnapshot(s=>{server[c]=Object.fromEntries(s.docs.map(x=>[x.id,{...x.data(),id:x.id}]));got[c]=1;if(COLL.every(k=>got[k])){clearTimeout(slow);mode='db';rebuild();}},
+  for(const c of COLL)db.collection(c).onSnapshot(s=>{server[c]=Object.fromEntries(s.docs.map(x=>[x.id,{...x.data(),id:x.id}]));got[c]=1;if(COLL.every(k=>got[k])){clearTimeout(slow);mode='db';rebuild();snap();}},
     e=>{on=false;if(leaving)return;if(e.code==='permission-denied'){mode='wait';FB.isMember().then(m=>{if(!m)gone();else welcome('Die Datenbank lehnt den Zugriff ab. Prüfe die Regeln in Firebase.');}).catch(()=>welcome('Dieses Gerät hat gerade keinen Zugriff. Öffne den Einladungslink noch einmal.'));}else{failed=true;renderSync();}});
 }
 render();
